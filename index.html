@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maa Laxmi Medicos | माँ लक्ष्मी मेडिकोज - Chatro, Giridih</title>
+  <meta name="description" content="Maa Laxmi Medicos, Chatro, Giridih (815314) - Up to 15% discount on all medicines and healthcare products." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Live Status & Offer Strip -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="live-status" id="liveStatus">
+        <span class="pulse-dot"></span>
+        <span id="statusText">दुकान खुली है (Open Now)</span>
+      </div>
+      <div class="offer-ticker">
+        <span data-i18n="topOffer">🎉 सभी दवाईयों एवं हेल्थ प्रोडक्ट्स पर <strong>15% तक सीधी छूट</strong> | 📞</span>
+        <a href="tel:6205468760">6205468760</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glassmorphic Sticky Header -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <div class="brand-icon">
+          <span>+</span>
+        </div>
+        <div>
+          <h1 data-i18n="brandTitle">माँ लक्ष्मी मेडिकोज</h1>
+          <p>MAA LAXMI MEDICOS</p>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-i18n="navHome">होम</a>
+        <a href="#categories" data-i18n="navCat">सुविधाएं</a>
+        <a href="#calculator" class="admin-only-nav" style="display:none;" data-i18n="navCalc">A4 बिल (Admin)</a>
+        <a href="#order" data-i18n="navOrder">दवाई / पर्चा भेजें</a>
+        <a href="#reminder" data-i18n="navRem">मंथली रिमाइंडर</a>
+        <a href="#contact" class="nav-cta" data-i18n="navContact">संपर्क / लोकेशन</a>
+      </nav>
+
+      <div class="header-controls">
+        <button class="lang-switch-btn" id="langToggleBtn" type="button" aria-label="Switch Language">
+          🌐 <span id="langBtnText">English</span>
+        </button>
+
+        <button class="admin-mode-btn" id="adminToggleBtn" type="button">
+          🔐 Admin
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Active Bar -->
+<div id="adminActiveBar" class="admin-active-bar" style="display: none;">
+  <div class="container admin-active-inner">
+    <span data-i18n="adminActiveMsg">
+      🔓 Admin Mode Active: A4 Billing, Saved Bills History &amp; Reminders Management unlocked.
+    </span>
+    <div class="admin-bar-actions">
+      <a href="#calculator" class="admin-bar-link" data-i18n="goToBilling">🧾 Open A4 Bill</a>
+      <button type="button" id="lockAdminBtn" class="admin-lock-btn" data-i18n="btnLockAdmin">🔒 Lock</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Premium Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="pill-badge">
+          <span class="star">★</span> <span data-i18n="heroBadge">आपकी सेहत हमारी प्राथमिकता • Your Health Our Priority</span>
+        </div>
+        <h2 data-i18n="heroHeading">
+          अब घर बैठे पाएं विश्वसनीय दवाईयां — <span class="gradient-text">15% सीधी छूट</span> के साथ
+        </h2>
+        <p class="hero-desc" data-i18n="heroDesc">
+          <strong>माँ लक्ष्मी मेडिकोज (चतरो, गिरिडीह)</strong> में सभी ब्रांडेड व जनरल दवाईयां, बेबी केयर, डायबिटीज और हेल्थ प्रोडक्ट्स 100% असली गारंटी के साथ उपलब्ध हैं।
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#order" class="btn btn-primary btn-glow" data-i18n="heroBtnRx">
+            📄 पर्चा (Prescription) भेजें
+          </a>
+          <a href="tel:6205468760" class="btn btn-outline" data-i18n="heroBtnCall">
+            📞 कॉल करें: 6205468760
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong data-i18n="stat1Title">15% तक</strong>
+            <span data-i18n="stat1Sub">सभी दवाईयों पर बचत</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-box">
+            <strong data-i18n="stat2Title">100% असली</strong>
+            <span data-i18n="stat2Sub">प्रमाणित मेडिसिन</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-box">
+            <strong data-i18n="stat3Title">तुरंत जवाब</strong>
+            <span data-i18n="stat3Sub">WhatsApp पर्चा सेवा</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-frame">
+          <img src="images/store-banner.jpg" alt="Maa Laxmi Medicos Store" loading="eager" data-fallback-src="https://placehold.co/720x460/ecfdf5/064e3b?text=Maa+Laxmi+Medicos+%7C+Chatro,+Giridih" />
+          <div class="floating-offer-badge">
+            <span class="big">15%</span>
+            <span class="small" data-i18n="offTag">छूट / OFF</span>
+          </div>
+          <div class="floating-location-card">
+            <span>📍</span>
+            <div>
+              <strong data-i18n="locTitle">हनुमान मंदिर के पास, चतरो देवरी रोड</strong>
+              <small data-i18n="locSub">जिला - गिरिडीह, झारखंड (815314)</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Trust Section -->
+  <section class="about-section">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <div class="owner-frame">
+          <img src="images/owner-store.jpg" alt="Maa Laxmi Medicos Store Interior" loading="lazy" data-fallback-src="https://placehold.co/640x440/f0fdf4/064e3b?text=Maa+Laxmi+Medicos+Store+Interior" />
+          <div class="experience-chip" data-i18n="ownerChip">
+            🏥 चतरो का भरोसेमंद मेडिकल स्टोर
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <span class="section-tag" data-i18n="aboutTag">हमारे बारे में • ABOUT US</span>
+        <h2 data-i18n="aboutTitle">स्वस्थ परिवार, खुशहाल जीवन</h2>
+        <p class="owner-name-line" data-i18n="ownerCredit">
+          <strong>प्रोप्राइटर / संचालक:</strong> बिपिन राय (Bipin Roy)
+        </p>
+        <p class="lead-text" data-i18n="aboutDesc">
+          <strong>माँ लक्ष्मी मेडिकोज</strong> का उद्देश्य चतरो और आसपास के सभी गांवों के परिवारों को सही दवाई, उचित सलाह और किफायती दाम पर बेहतर स्वास्थ्य सेवा देना है।
+        </p>
+
+        <div class="feature-grid">
+          <div class="mini-feature">
+            <div class="mf-icon">🛡️</div>
+            <div>
+              <h4 data-i18n="feat1Title">100% Genuine स्टॉक</h4>
+              <p data-i18n="feat1Desc">सीधे अधिकृत डिस्ट्रीब्यूटर्स से प्रमाणित दवाईयां</p>
+            </div>
+          </div>
+          <div class="mini-feature">
+            <div class="mf-icon">💰</div>
+            <div>
+              <h4 data-i18n="feat2Title">15% तक विशेष छूट</h4>
+              <p data-i18n="feat2Desc">हर खरीद पर पारदर्शी बिल और सीधी बचत</p>
+            </div>
+          </div>
+          <div class="mini-feature">
+            <div class="mf-icon">📲</div>
+            <div>
+              <h4 data-i18n="feat3Title">WhatsApp बुकिंग</h4>
+              <p data-i18n="feat3Desc">आने से पहले पर्चे की फोटो भेजकर स्टॉक कन्फर्म करें</p>
+            </div>
+          </div>
+          <div class="mini-feature">
+            <div class="mf-icon">⏰</div>
+            <div>
+              <h4 data-i18n="feat4Title">मंथली रिमाइंडर</h4>
+              <p data-i18n="feat4Desc">BP व शुगर की नियमित दवाईयों के लिए समय पर अलर्ट</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section id="categories" class="categories-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="catTag">हमारे यहाँ उपलब्ध • CATEGORIES</span>
+        <h2 data-i18n="catTitle">दवाईयां और हेल्थ केयर की प्रमुख श्रेणियां</h2>
+        <p data-i18n="catSubtitle">किसी भी श्रेणी पर क्लिक करके सीधे उस दवाई या सामान की उपलब्धता पूछें</p>
+      </div>
+
+      <div class="category-toolbar">
+        <div class="search-box-wrap">
+          <input
+            type="search"
+            id="categorySearchInput"
+            data-i18n-placeholder="phCatSearch"
+            placeholder="श्रेणी या दवाई खोजें (जैसे: Sugar, Baby, BP, Syrup)..."
+          />
+          <button type="button" id="resetCategoryFilterBtn" class="btn-small-ghost" data-i18n="btnResetFilter">सभी दिखाएं</button>
+        </div>
+
+        <div class="quick-chips" id="quickEssentialsChips">
+          <button type="button" class="quick-chip" data-query="BP & Heart Medicine">❤️ BP / Heart</button>
+          <button type="button" class="quick-chip" data-query="Glucometer & Sugar Strips">🩸 Sugar Strips</button>
+          <button type="button" class="quick-chip" data-query="BP Machine & Thermometer">🩺 BP Monitor / Thermometer</button>
+          <button type="button" class="quick-chip" data-query="Baby Diapers & Baby Food">👶 Baby Diapers</button>
+          <button type="button" class="quick-chip" data-query="First Aid & ORS Kit">🩹 First Aid / ORS</button>
+        </div>
+      </div>
+
+      <div class="category-grid" id="categoryGrid">
+        <div class="category-card" data-keywords="medicine tablet syrup capsule branded generic antibiotic fever दवाई गोली सिरप">
+          <div class="card-top">
+            <div class="cat-icon">💊</div>
+            <span class="cat-badge" data-i18n="badgeOff">15% छूट</span>
+          </div>
+          <h3 data-i18n="c1Title">सभी प्रकार की दवाईयां</h3>
+          <p class="eng-sub">General & Branded Medicines</p>
+          <p data-i18n="c1Desc">डॉक्टर द्वारा लिखी गई सभी ब्रांडेड और जनरल दवाईयां ताजा स्टॉक में उपलब्ध।</p>
+          <button type="button" class="cat-action" onclick="selectCategory('General & Branded Medicines')" data-i18n="c1Btn">
+            दवाई पूछें →
+          </button>
+        </div>
+
+        <div class="category-card" data-keywords="health care device bp machine thermometer nebulizer bandage first aid immunity थर्मामीटर मशीन">
+          <div class="card-top">
+            <div class="cat-icon">🩺</div>
+            <span class="cat-badge" data-i18n="badgeOff">15% छूट</span>
+          </div>
+          <h3 data-i18n="c2Title">हेल्थ केयर प्रोडक्ट्स</h3>
+          <p class="eng-sub">Health Care & Devices</p>
+          <p data-i18n="c2Desc">थर्मामीटर, बीपी मशीन, नेबुलाइजर, बैंडेज, फर्स्ट-एड किट और इम्यूनिटी बूस्टर।</p>
+          <button type="button" class="cat-action" onclick="selectCategory('Health Care Products')" data-i18n="c2Btn">
+            जानकारी लें →
+          </button>
+        </div>
+
+        <div class="category-card" data-keywords="baby care diaper food lotion soap powder newborn शिशु बच्चा डायपर">
+          <div class="card-top">
+            <div class="cat-icon">👶</div>
+            <span class="cat-badge">Baby Care</span>
+          </div>
+          <h3 data-i18n="c3Title">बच्चों की देखभाल सामग्री</h3>
+          <p class="eng-sub">Baby Food & Hygiene</p>
+          <p data-i18n="c3Desc">बेबी फूड, डायपर, बेबी लोशन, साबुन, पाउडर और शिशु देखभाल का पूरा सामान।</p>
+          <button type="button" class="cat-action" onclick="selectCategory('Baby Care Products')" data-i18n="c3Btn">
+            जानकारी लें →
+          </button>
+        </div>
+
+        <div class="category-card" data-keywords="cosmetic beauty skin facewash cream shampoo soap hygiene त्वचा क्रीम शैम्पू">
+          <div class="card-top">
+            <div class="cat-icon">🧴</div>
+            <span class="cat-badge">Personal Care</span>
+          </div>
+          <h3 data-i18n="c4Title">कॉस्मेटिक एवं ब्यूटी केयर</h3>
+          <p class="eng-sub">Skin, Hair & Daily Hygiene</p>
+          <p data-i18n="c4Desc">मेडिकेटेड फेसवॉश, स्किन क्रीम, शैम्पू, साबुन और दैनिक स्वच्छता उत्पाद।</p>
+          <button type="button" class="cat-action" onclick="selectCategory('Cosmetic & Personal Care')" data-i18n="c4Btn">
+            जानकारी लें →
+          </button>
+        </div>
+
+        <div class="category-card" data-keywords="diabetes sugar glucometer strips insulin supplement मधुमेह शुगर">
+          <div class="card-top">
+            <div class="cat-icon">🩸</div>
+            <span class="cat-badge">Sugar Care</span>
+          </div>
+          <h3 data-i18n="c5Title">डायबिटीज केयर</h3>
+          <p class="eng-sub">Diabetic Monitoring & Care</p>
+          <p data-i18n="c5Desc">शुगर जांचने की स्ट्रिप्स, ग्लूकोमीटर मशीन, इंसुलिन कूलिंग और शुगर सप्लीमेंट्स।</p>
+          <button type="button" class="cat-action" onclick="selectCategory('Diabetic Care')" data-i18n="c5Btn">
+            जानकारी लें →
+          </button>
+        </div>
+
+        <div class="category-card special-card" data-keywords="special order rare medicine custom request खास दवाई">
+          <div class="card-top">
+            <div class="cat-icon">🔍</div>
+            <span class="cat-badge">Special Order</span>
+          </div>
+          <h3 data-i18n="c6Title">कोई खास दवाई नहीं मिल रही?</h3>
+          <p class="eng-sub">Medicine Not Listed? Ask Us</p>
+          <p data-i18n="c6Desc">यदि कोई विशेष दवाई चाहिए, तो हमें नाम या फोटो भेजें — हम उपलब्ध करा देंगे।</p>
+          <a href="#order" class="cat-action" data-i18n="c6Btn">
+            अभी रिक्वेस्ट भेजें →
+          </a>
+        </div>
+      </div>
+
+      <p id="noCategoryMatch" class="no-match-msg" style="display: none;" data-i18n="noCatMatch">
+        कोई श्रेणी मैच नहीं हुई। आप नीचे दिए गए फॉर्म से सीधे दवाई का नाम भेज सकते हैं।
+      </p>
+    </div>
+  </section>
+
+  <!-- Prescription & Quick Order Section -->
+  <section id="order" class="order-section">
+    <div class="container order-grid">
+      <div class="order-info">
+        <span class="section-tag" data-i18n="orderTag">आसान डिजिटल सुविधा • QUICK ORDER</span>
+        <h2 data-i18n="orderTitle">घर बैठे दवाई की उपलब्धता पूछें या पर्चा भेजें</h2>
+        <p data-i18n="orderDesc">दुकान आने से पहले अपनी दवाई का नाम या डॉक्टर के पर्चे (Prescription) की फोटो भेजें। हम तुरंत चेक करके आपको बता देंगे।</p>
+
+        <div class="timeline-steps">
+          <div class="t-step">
+            <div class="t-num">1</div>
+            <div>
+              <h4 data-i18n="step1Title">नाम और दवाई लिखें</h4>
+              <p data-i18n="step1Desc">फॉर्म में अपना नाम, नंबर और दवाई का नाम भरें।</p>
+            </div>
+          </div>
+          <div class="t-step">
+            <div class="t-num">2</div>
+            <div>
+              <h4 data-i18n="step2Title">पर्चे की फोटो चुनें</h4>
+              <p data-i18n="step2Desc">मोबाइल से डॉक्टर के पर्चे की साफ फोटो सेलेक्ट करें।</p>
+            </div>
+          </div>
+          <div class="t-step">
+            <div class="t-num">3</div>
+            <div>
+              <h4 data-i18n="step3Title">सीधे WhatsApp पर भेजें</h4>
+              <p data-i18n="step3Desc">एक क्लिक में आपका मैसेज दुकान के नंबर पर पहुंच जाएगा (फोटो WhatsApp चैट में अटैच करें)।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rx-alert" data-i18n="rxAlert">
+          ⚠️ <strong>ध्यान दें:</strong> डॉक्टर की सलाह वाली (Prescription) दवाईयों के लिए वैध पर्चा दिखाना अनिवार्य है।
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-header">
+          <h3 data-i18n="formTitle">📋 दवाई / पर्चा रिक्वेस्ट फॉर्म</h3>
+          <p data-i18n="formSub">भरते ही सीधे WhatsApp पर मैसेज तैयार हो जाएगा</p>
+        </div>
+
+        <form id="medicineForm" novalidate>
+          <div class="form-group">
+            <label for="custName" data-i18n="lblName">आपका पूरा नाम (Your Name) *</label>
+            <input type="text" id="custName" data-i18n-placeholder="phName" placeholder="उदाहरण: रमेश कुमार" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custPhone" data-i18n="lblPhone">मोबाइल नंबर *</label>
+              <input type="tel" id="custPhone" maxlength="10" data-i18n-placeholder="phPhone" placeholder="10 अंकों का नंबर" required />
+            </div>
+            <div class="form-group">
+              <label for="custVillage" data-i18n="lblVillage">गांव / पता</label>
+              <input type="text" id="custVillage" data-i18n-placeholder="phVillage" placeholder="जैसे: चतरो, देवरी रोड" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="medDetails" data-i18n="lblMed">दवाई का नाम या विवरण *</label>
+            <textarea id="medDetails" rows="3" data-i18n-placeholder="phMed" placeholder="दवाईयों के नाम लिखें या लिखें कि पर्चा भेज रहे हैं..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="rxPhoto" class="file-upload-box">
+              <span data-i18n="uploadTitle">📷 डॉक्टर के पर्चे की फोटो चुनें (Optional)</span>
+              <small data-i18n="uploadSub">यहाँ क्लिक करके फोटो सेलेक्ट करें (Max 8 MB)</small>
+              <input type="file" id="rxPhoto" accept="image/*" hidden />
+            </label>
+            <div id="photoPreviewBox" class="photo-preview" style="display:none;">
+              <img id="photoPreviewImg" src="" alt="Prescription Preview" />
+              <div class="photo-meta">
+                <span id="photoFileName"></span>
+                <small id="photoAttachTip" data-i18n="photoAttachTip">WhatsApp खुलने के बाद इस फोटो को चैट में अटैच करके भेजें।</small>
+              </div>
+              <button type="button" id="removePhotoBtn" class="btn-remove-photo" data-i18n="btnRemovePhoto">हटाएं</button>
+            </div>
+          </div>
+
+          <p id="orderFormStatus" class="inline-feedback" role="status" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-primary btn-full btn-glow" data-i18n="btnSendWa">
+            📲 WhatsApp पर रिक्वेस्ट भेजें
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Monthly Medicine Reminder Banner -->
+  <section id="reminder" class="reminder-section">
+    <div class="container">
+      <div class="reminder-wrapper">
+        <div class="reminder-left">
+          <span class="rem-badge" data-i18n="remBadge">⏰ नियमित मरीजों के लिए मुफ्त सुविधा</span>
+          <h2 data-i18n="remTitle">मंथली दवाई रिमाइंडर सेवा</h2>
+          <p data-i18n="remDesc">
+            यदि घर में किसी को हर महीने <strong>BP, शुगर (Diabetes), थायराइड या हार्ट</strong> की दवाई लगती है, तो तारीख दर्ज करें। हम WhatsApp पर रिमाइंडर भेजेंगे और काउंटर रिकॉर्ड Admin पैनल में सुरक्षित रहेगा।
+          </p>
+
+          <div class="saved-reminders-box" id="adminRemindersPanel" style="display:none;">
+            <div class="saved-panel-head light-head">
+              <strong data-i18n="savedRemTitle">📌 सेव किए गए मंथली रिमाइंडर (Admin)</strong>
+              <button type="button" id="clearAllRemindersBtn" class="btn-link-light" data-i18n="btnClearRem">सभी हटाएं</button>
+            </div>
+            <div id="savedRemindersList" class="reminders-list"></div>
+          </div>
+        </div>
+
+        <form id="reminderForm" class="reminder-form" novalidate>
+          <input type="text" id="remName" data-i18n-placeholder="phRemName" placeholder="मरीज / ग्राहक का नाम *" required />
+          <input type="tel" id="remPhone" maxlength="10" data-i18n-placeholder="phRemPhone" placeholder="मोबाइल नंबर (10 अंक) *" required />
+          <input type="number" id="remDay" min="1" max="31" data-i18n-placeholder="phRemDay" placeholder="हर महीने की तारीख (1 से 31, जैसे: 5) *" required />
+          <input type="text" id="remMedNote" data-i18n-placeholder="phRemNote" placeholder="दवाई का प्रकार (जैसे: BP / Sugar)" />
+          <p id="remFormStatus" class="inline-feedback" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-dark btn-full" data-i18n="btnSetRem">🔔 रिमाइंडर भेजें</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Only A4 Bill & History Section -->
+  <section id="calculator" class="calc-section" style="display:none;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="calcTag">ADMIN COUNTER TOOL • SMART BILL & SAVINGS</span>
+        <h2 data-i18n="calcTitle">15% बचत और A4 एस्टीमेट बिल (केवल Admin के लिए)</h2>
+        <p data-i18n="calcDesc">ग्राहक का नाम, दवाईयों का MRP और छूट (%) डालें — बिल अपने आप बनेगा, A4 प्रिंट या WhatsApp शेयर करें।</p>
+      </div>
+
+      <div class="bill-builder-grid">
+        <div class="bill-inputs-card">
+          <div class="card-head-flex">
+            <h3 data-i18n="billInputHeading">🧾 बिल विवरण भरें</h3>
+            <div class="preset-days-wrap">
+              <span data-i18n="lblCourseDays">कोर्स दिन:</span>
+              <button type="button" class="mini-pill" onclick="applyCourseDays(10)">10d</button>
+              <button type="button" class="mini-pill" onclick="applyCourseDays(15)">15d</button>
+              <button type="button" class="mini-pill" onclick="applyCourseDays(30)">30d</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="billCustName" data-i18n="lblBillName">ग्राहक का पूरा नाम *</label>
+              <input type="text" id="billCustName" data-i18n-placeholder="phBillName" placeholder="उदाहरण: रमेश कुमार" />
+            </div>
+            <div class="form-group">
+              <label for="billCustPhone" data-i18n="lblBillPhone">मोबाइल नंबर</label>
+              <input type="tel" id="billCustPhone" maxlength="10" data-i18n-placeholder="phPhone" placeholder="10 अंकों का नंबर" />
+              <small class="field-hint" id="billPhoneHint"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="billCustAddr" data-i18n="lblBillAddr">गांव / पता</label>
+            <input type="text" id="billCustAddr" data-i18n-placeholder="phBillAddr" placeholder="जैसे: चतरो, देवरी रोड" />
+          </div>
+
+          <div class="items-header-row">
+            <span data-i18n="lblItemsList">दवाई / प्रोडक्ट, मात्रा, MRP (₹) व छूट (%)</span>
+            <button type="button" class="btn-add-row" id="addBillRowBtn" data-i18n="btnAddItem">+ आइटम जोड़ें</button>
+          </div>
+
+          <div class="bill-col-labels">
+            <span data-i18n="colItem">आइटम नाम</span>
+            <span data-i18n="colQty">मात्रा</span>
+            <span data-i18n="colMrp">MRP ₹</span>
+            <span data-i18n="colDisc">छूट %</span>
+            <span></span>
+          </div>
+
+          <div id="billItemsContainer">
+            <div class="bill-item-row">
+              <input type="text" class="item-name-input" data-i18n-placeholder="phItemName" placeholder="दवाई / प्रोडक्ट का नाम (जैसे: Paracetamol)" />
+              <input type="number" class="item-qty-input" value="1" min="1" title="Qty" />
+              <input type="number" class="item-mrp-input" data-i18n-placeholder="phItemMrp" placeholder="MRP ₹" min="0" step="0.01" />
+              <input type="number" class="item-disc-input" value="15" min="0" max="100" step="0.5" title="Discount %" />
+              <button type="button" class="btn-remove-row" title="Remove" onclick="removeBillRow(this)">✕</button>
+            </div>
+          </div>
+
+          <div class="bill-actions-bar">
+            <button type="button" class="btn btn-primary btn-glow" id="printA4BillBtn" data-i18n="btnPrintA4">
+              🖨️ A4 बिल प्रिंट / PDF
+            </button>
+            <button type="button" class="btn btn-whatsapp" id="shareBillWaBtn" data-i18n="btnShareBillWa">
+              📲 WhatsApp बिल
+            </button>
+            <button type="button" class="btn btn-outline" id="clearBillBtn" data-i18n="btnClearBill">
+              🔄 नया बिल
+            </button>
+          </div>
+
+          <div class="saved-bills-panel">
+            <div class="saved-panel-head">
+              <strong data-i18n="savedBillsTitle">💾 हाल के सेव बिल (Admin History)</strong>
+              <button type="button" class="btn-link-danger" id="clearAllSavedBillsBtn" data-i18n="btnClearHistory">हिस्ट्री साफ करें</button>
+            </div>
+            <div id="savedBillsList" class="saved-items-list"></div>
+          </div>
+        </div>
+
+        <div class="a4-preview-wrapper">
+          <div id="printableA4Bill" class="a4-sheet">
+            <div class="a4-header">
+              <div class="a4-brand-left">
+                <div class="a4-plus">+</div>
+                <div>
+                  <h3 data-i18n="brandTitle">माँ लक्ष्मी मेडिकोज</h3>
+                  <p class="a4-eng">MAA LAXMI MEDICOS</p>
+                  <small data-i18n="a4Tagline">आपकी सेहत हमारी प्राथमिकता • Your Health Our Priority</small>
+                </div>
+              </div>
+              <div class="a4-store-meta">
+                <p><strong data-i18n="a4PropShort">संचालक:</strong> बिपिन राय (Bipin Roy)</p>
+                <p>📍 Chatro, Deori Road, Giridih - 815314</p>
+                <p>📞 6205468760</p>
+              </div>
+            </div>
+
+            <div class="a4-doc-banner">
+              <span data-i18n="a4DocTitle">दवाई एस्टीमेट / पूछताछ पर्ची</span>
+              <span id="billNoDisplay">Bill No: MLM-001</span>
+            </div>
+
+            <div class="a4-customer-bar">
+              <div class="a4-name-mobile-row">
+                <div>
+                  <strong data-i18n="a4CustLabel">Customer Name:</strong>
+                  <span id="outCustName">Walk-in Customer</span>
+                </div>
+                <div>
+                  <strong data-i18n="a4PhoneLabel">Mobile:</strong>
+                  <span id="outCustPhone">—</span>
+                </div>
+              </div>
+              <div class="a4-date-row">
+                <strong data-i18n="a4DateLabel">Date & Time (IST):</strong>
+                <span id="outBillDate"></span>
+              </div>
+            </div>
+            <div class="a4-addr-line">
+              <strong data-i18n="a4AddrLabel">Address:</strong>
+              <span id="outCustAddr">Chatro, Giridih (815314)</span>
+            </div>
+
+            <table class="a4-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thSn">#</th>
+                  <th data-i18n="thItem">Medicine / Product</th>
+                  <th data-i18n="thQty">Qty</th>
+                  <th data-i18n="thMrp">MRP (₹)</th>
+                  <th data-i18n="thDisc">Discount</th>
+                  <th data-i18n="thAmt">Amount (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="a4TableBody">
+                <tr>
+                  <td>1</td>
+                  <td>Sample Medicine</td>
+                  <td>1</td>
+                  <td>₹ 0</td>
+                  <td>₹ 0 (15%)</td>
+                  <td>₹ 0</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="a4-summary-box">
+              <div class="a4-sum-row">
+                <span data-i18n="calcMrpTotalLabel">कुल MRP राशि (Total MRP):</span>
+                <strong id="outTotalMrp">₹ 0</strong>
+              </div>
+              <div class="a4-sum-row a4-save-row">
+                <span data-i18n="calcSavedLabel">आपकी सीधी बचत (Total Discount):</span>
+                <strong id="savedAmount">₹ 0</strong>
+              </div>
+              <div class="a4-sum-row a4-net-row">
+                <span data-i18n="calcFinalLabel">अनुमानित देय राशि (Net Payable):</span>
+                <strong id="finalAmount">₹ 0</strong>
+              </div>
+            </div>
+
+            <div class="a4-footer-note">
+              <p data-i18n="a4Note">
+                <strong>नोट:</strong> यह एक ऑनलाइन एस्टीमेट / पूछताछ पर्ची है (GST/Tax Invoice नहीं)। अंतिम बिलिंग दुकान पर उपलब्ध स्टॉक और वैध डॉक्टर के पर्चे (Prescription) के अनुसार होगी।
+              </p>
+              <div class="a4-sign-row">
+                <span data-i18n="a4BottomGreeting">धन्यवाद • स्वस्थ परिवार, खुशहाल जीवन</span>
+                <strong>Maa Laxmi Medicos</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="faqTag">सवाल-जवाब • FAQ</span>
+        <h2 data-i18n="faqTitle">अक्सर पूछे जाने वाले सवाल</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span data-i18n="q1">1. क्या सभी दवाईयों पर 15% की छूट मिलती है?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="a1">जी हाँ, अधिकांश सभी जनरल, ब्रांडेड दवाईयों और हेल्थ केयर प्रोडक्ट्स पर 15% तक की सीधी छूट दी जाती है (कुछ विशेष/निर्धारित मूल्य वाले आइटम्स पर अलग दर हो सकती है)।</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span data-i18n="q2">2. क्या WhatsApp पर पर्चा भेजकर दवाई की कीमत पूछ सकते हैं?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="a2">बिल्कुल! आप ऊपर दिए गए फॉर्म से या सीधे 6205468760 पर WhatsApp के जरिए पर्चे की फोटो भेजकर दवाई की उपलब्धता और कुल बिल पूछ सकते हैं।</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span data-i18n="q3">3. माँ लक्ष्मी मेडिकोज दुकान कहाँ स्थित है?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="a3">हमारी दुकान हनुमान मंदिर के पास, चतरो देवरी रोड, चतरो, जिला - गिरिडीह, झारखंड (पिन कोड: 815314) में स्थित है।</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span data-i18n="q4">4. क्या बच्चों और डायबिटीज मरीजों का सारा सामान मिलता है?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="a4">जी हाँ, बेबी केयर (डायपर, बेबी फूड, लोशन) और डायबिटीज केयर (ग्लूकोमीटर, स्ट्रिप्स, सप्लीमेंट्स) के सभी प्रमुख प्रोडक्ट्स हमेशा उपलब्ध रहते हैं।</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span data-i18n="q5">5. स्टोर खुलने का समय और ऑर्डर पिकअप/डिलीवरी का क्या नियम है?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="a5">दुकान प्रतिदिन सुबह 8:00 बजे से रात 9:00 बजे तक खुली रहती है। आप पहले से WhatsApp पर दवाई कन्फर्म करके स्टोर से तुरंत पिकअप कर सकते हैं; आसपास के क्षेत्र की उपलब्धता के लिए कॉल करके पूछें।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Map Section -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-grid">
+      <div class="contact-card">
+        <span class="section-tag" data-i18n="contactTag">पता और संपर्क • CONTACT US</span>
+        <h2 data-i18n="contactHeading">माँ लक्ष्मी मेडिकोज (Maa Laxmi Medicos)</h2>
+        <p class="sub" data-i18n="contactSub">किसी भी सहायता या दवाई की जानकारी के लिए सीधे संपर्क करें:</p>
+
+        <div class="contact-items">
+          <div class="c-item">
+            <span class="c-icon">👨‍⚕️</span>
+            <div>
+              <strong data-i18n="ownerLabel">संचालक / प्रोप्राइटर (Proprietor):</strong>
+              <p data-i18n="ownerVal">बिपिन राय (Bipin Roy)</p>
+            </div>
+          </div>
+          <div class="c-item">
+            <span class="c-icon">📍</span>
+            <div>
+              <strong data-i18n="addrLabel">दुकान का पता:</strong>
+              <p data-i18n="addrVal">हनुमान मंदिर के पास, चतरो देवरी रोड, चतरो, जिला - गिरिडीह, झारखंड - 815314</p>
+            </div>
+          </div>
+
+          <div class="c-item">
+            <span class="c-icon">📞</span>
+            <div>
+              <strong data-i18n="phoneLabel">मोबाइल / WhatsApp नंबर:</strong>
+              <p><a href="tel:6205468760">6205468760</a></p>
+            </div>
+          </div>
+
+          <div class="c-item">
+            <span class="c-icon">🕒</span>
+            <div>
+              <strong data-i18n="timeLabel">खुलने का समय:</strong>
+              <p data-i18n="timeVal">सुबह 8:00 बजे से रात 9:00 बजे तक (प्रतिदिन)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-btns">
+          <a href="tel:6205468760" class="btn btn-primary" data-i18n="btnCall">📞 कॉल करें</a>
+          <a href="https://wa.me/916205468760" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-i18n="btnWa">💬 WhatsApp करें</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Hanuman+Mandir+Chatro+Deori+Road+Giridih+Jharkhand+815314" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="btnMap">🗺️ रास्ता देखें</a>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <iframe
+          title="Maa Laxmi Medicos Map"
+          src="https://www.google.com/maps?q=Chatro,Giridih,Jharkhand,815314&output=embed"
+          width="100%"
+          height="380"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="disclaimer" data-i18n="disclaimer">
+        <strong>चिकित्सा अस्वीकरण (Medical Disclaimer):</strong> इस वेबसाइट पर दी गई जानकारी केवल सामान्य सुविधा और जागरूकता के लिए है। किसी भी बीमारी के इलाज या दवाई के सेवन से पहले योग्य डॉक्टर (Registered Medical Practitioner) की सलाह अवश्य लें।
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footerCopy">© 2026 <strong>माँ लक्ष्मी मेडिकोज (Maa Laxmi Medicos)</strong> • चतरो, गिरिडीह (815314)</p>
+        <p data-i18n="footerTag">आपकी सेहत हमारी प्राथमिकता | Your Health Our Priority</p>
+        <p class="dev-credit" data-i18n="devCredit">वेबसाइट डिज़ाइन एवं डेवलपमेंट: <strong>Subham Kumar Ray</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin PIN Modal -->
+  <div class="admin-modal-backdrop" id="adminPinModal" style="display:none;" role="dialog" aria-modal="true">
+    <div class="admin-modal-card">
+      <div class="admin-modal-head">
+        <h3 data-i18n="modalAdminTitle">🔐 Admin लॉगिन (केवल संचालक / स्टाफ)</h3>
+        <button type="button" class="modal-close-btn" id="closeAdminModalBtn">✕</button>
+      </div>
+      <p class="admin-modal-sub" data-i18n="modalAdminSub">A4 बिलिंग, सेव बिल हिस्ट्री और रिमाइंडर मैनेज करने के लिए Admin PIN दर्ज करें।</p>
+      <form id="adminPinForm">
+        <input type="password" id="adminPinInput" data-i18n-placeholder="phAdminPin" placeholder="Admin PIN दर्ज करें" autocomplete="off" required />
+        <p id="adminPinError" class="inline-feedback error"></p>
+        <div class="modal-btn-row">
+          <button type="submit" class="btn btn-primary" data-i18n="btnUnlockAdmin">अनलॉक करें</button>
+          <button type="button" class="btn btn-outline" id="cancelAdminModalBtn" data-i18n="btnCancel">रद्द करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-dock">
+    <a href="tel:6205468760" class="dock-btn call" data-i18n="dockCall">📞 अभी कॉल करें</a>
+    <a href="https://wa.me/916205468760" target="_blank" rel="noopener noreferrer" class="dock-btn wa" data-i18n="dockWa">💬 WhatsApp पर्चा</a>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
