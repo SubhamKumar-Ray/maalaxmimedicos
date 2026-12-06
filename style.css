@@ -2299,3 +2299,51 @@ body {
     color: #ffffff !important;
   }
 }
+
+.dev-credit {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: center;
+}
+
+.dev-profile-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  padding: 7px 16px 7px 8px;
+  border-radius: 50px;
+}
+
+.dev-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid #34d399;
+  flex-shrink: 0;
+  background: #1e293b;
+}
+
+.dev-info-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.dev-label {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.dev-info-text strong {
+  font-size: 0.9rem;
+  color: #34d399;
+  font-weight: 800;
+}
+
