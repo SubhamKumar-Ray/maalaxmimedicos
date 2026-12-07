@@ -1,8 +1,9 @@
 const STORE_WHATSAPP = "916205468760";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzFmIJloJ1pAOZgT8kDF8jtAR3zej68vsRaV8RSY1WnfRILvKeFIwu9kCAeV7Eaz4/exec";
 const STORAGE_BILLS_KEY = "mlm_saved_bills_v1";
 const STORAGE_REMINDERS_KEY = "mlm_saved_reminders_v1";
 const SESSION_ADMIN_KEY = "mlm_admin_unlocked_v1";
-const ADMIN_PIN = "1234"; // Change this PIN before live deployment
+const SESSION_PASS_KEY = "mlm_admin_pass_v1";
 const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 
 const translations = {
@@ -15,8 +16,8 @@ const translations = {
     goToBilling: "🧾 A4 बिल खोलें",
     btnLockAdmin: "🔒 लॉक करें",
     modalAdminTitle: "🔐 Admin लॉगिन (केवल संचालक / स्टाफ)",
-    modalAdminSub: "A4 बिलिंग, सेव बिल हिस्ट्री और रिमाइंडर मैनेज करने के लिए Admin PIN दर्ज करें।",
-    phAdminPin: "Admin PIN दर्ज करें",
+    modalAdminSub: "A4 बिलिंग, सेव बिल हिस्ट्री और रिमाइंडर मैनेज करने के लिए Admin Password दर्ज करें।",
+    phAdminPin: "Admin Password दर्ज करें",
     btnUnlockAdmin: "अनलॉक करें",
     btnCancel: "रद्द करें",
     topOffer: '🎉 सभी दवाईयों एवं हेल्थ प्रोडक्ट्स पर <strong>15% तक सीधी छूट</strong> | 📞',
@@ -78,7 +79,6 @@ const translations = {
     c6Title: "कोई खास दवाई नहीं मिल रही?",
     c6Desc: "यदि कोई विशेष दवाई चाहिए, तो हमें नाम या फोटो भेजें — हम उपलब्ध करा देंगे।",
     c6Btn: "अभी रिक्वेस्ट भेजें →",
-
     calcTag: "ADMIN COUNTER TOOL • SMART BILL & SAVINGS",
     calcTitle: "15% बचत और A4 एस्टीमेट बिल (केवल Admin के लिए)",
     calcDesc: "ग्राहक का नाम, भुगतान माध्यम (Cash/UPI), दवाईयों का MRP और छूट (%) डालें — बिल अपने आप बनेगा, A4 प्रिंट या WhatsApp शेयर करें।",
@@ -124,7 +124,6 @@ const translations = {
     a4SafetyNote: "दवाई लेते समय <strong>Expiry Date, Batch No. और पैकिंग की Seal</strong> ज़रूर जांच लें। डॉक्टर के पर्चे (Prescription) वाली दवाईयां केवल वैध पर्चे पर ही दी जाती हैं।",
     a4Note: "<strong>नोट:</strong> यह एक ऑनलाइन / काउंटर एस्टीमेट पर्ची है (GST/Tax Invoice नहीं)। अंतिम बिलिंग दुकान पर उपलब्ध स्टॉक और वैध डॉक्टर के पर्चे के अनुसार होगी।",
     a4BottomGreeting: "धन्यवाद • स्वस्थ परिवार, खुशहाल जीवन",
-
     orderTag: "आसान डिजिटल सुविधा • QUICK ORDER",
     orderTitle: "घर बैठे दवाई की उपलब्धता पूछें या पर्चा भेजें",
     orderDesc: "दुकान आने से पहले अपनी दवाई का नाम या डॉक्टर के पर्चे (Prescription) की फोटो भेजें। हम तुरंत चेक करके आपको बता देंगे।",
@@ -150,7 +149,6 @@ const translations = {
     photoAttachTip: "WhatsApp खुलने के बाद इस फोटो को चैट में अटैच करके भेजें।",
     btnRemovePhoto: "हटाएं",
     btnSendWa: "📲 WhatsApp पर रिक्वेस्ट भेजें",
-
     remBadge: "⏰ नियमित मरीजों के लिए मुफ्त सुविधा",
     remTitle: "मंथली दवाई रिमाइंडर सेवा",
     remDesc: 'यदि घर में किसी को हर महीने <strong>BP, शुगर (Diabetes), थायराइड या हार्ट</strong> की दवाई लगती है, तो तारीख और अलर्ट समय दर्ज करें। हम WhatsApp के जरिए रिमाइंडर भेजने में मदद करेंगे और काउंटर रिकॉर्ड Admin पैनल में सुरक्षित रहेगा।',
@@ -165,7 +163,6 @@ const translations = {
     optAlert0: "उसी तारीख को अलर्ट",
     phRemNote: "दवाई / खुराक विवरण (जैसे: Telma 40 + Thyronorm 50, BP / Sugar)",
     btnSetRem: "🔔 रिमाइंडर भेजें",
-
     faqTag: "सवाल-जवाब • FAQ",
     faqTitle: "अक्सर पूछे जाने वाले सवाल",
     q1: "1. क्या सभी दवाईयों पर 15% की छूट मिलती है?",
@@ -210,8 +207,8 @@ const translations = {
     goToBilling: "🧾 Open A4 Bill",
     btnLockAdmin: "🔒 Lock",
     modalAdminTitle: "🔐 Admin Login (Owner / Counter Staff Only)",
-    modalAdminSub: "Enter Admin PIN to access A4 billing, saved bill history, and reminder management.",
-    phAdminPin: "Enter Admin PIN",
+    modalAdminSub: "Enter Admin Password to access A4 billing, saved bill history, and reminder management.",
+    phAdminPin: "Enter Admin Password",
     btnUnlockAdmin: "Unlock",
     btnCancel: "Cancel",
     topOffer: '🎉 Flat <strong>Up to 15% OFF</strong> on All Medicines & Healthcare Products | 📞',
@@ -273,7 +270,6 @@ const translations = {
     c6Title: "Medicine Not Listed?",
     c6Desc: "Need a specific medicine? Send us the name or photo and we will arrange it for you.",
     c6Btn: "Request Medicine →",
-
     calcTag: "ADMIN COUNTER TOOL • SMART BILL & SAVINGS",
     calcTitle: "15% Savings & A4 Estimate Bill (Admin Only)",
     calcDesc: "Enter customer details, payment mode (Cash/UPI), medicine MRP, and discount (%) — bill updates live for A4 print or WhatsApp share.",
@@ -319,7 +315,6 @@ const translations = {
     a4SafetyNote: "Please verify <strong>Expiry Date, Batch No., and intact Packaging Seal</strong> before accepting medicines. Prescription-only medicines are dispensed strictly against a valid doctor's prescription.",
     a4Note: "<strong>Note:</strong> This is an online / counter estimate slip (not a GST/Tax Invoice). Final billing is subject to counter stock availability and a valid prescription.",
     a4BottomGreeting: "Thank You • Healthy Family, Happy Life",
-
     orderTag: "EASY DIGITAL SERVICE • QUICK ORDER",
     orderTitle: "Check Medicine Availability or Send Prescription",
     orderDesc: "Send your medicine list or doctor's prescription photo on WhatsApp before visiting. We will confirm availability right away.",
@@ -345,7 +340,6 @@ const translations = {
     photoAttachTip: "Attach this selected image inside the opened WhatsApp chat before sending.",
     btnRemovePhoto: "Remove",
     btnSendWa: "📲 Send Request on WhatsApp",
-
     remBadge: "⏰ Free Service for Regular Patients",
     remTitle: "Monthly Medicine Reminder Service",
     remDesc: 'If someone in your family takes monthly medicines for <strong>BP, Diabetes, Thyroid, or Heart</strong>, submit your refill day and alert timing via WhatsApp; saved records stay in Admin.',
@@ -360,7 +354,6 @@ const translations = {
     optAlert0: "Alert On Refill Day",
     phRemNote: "Medicine / Dosage Note (e.g., Telma 40 + Thyronorm 50, BP / Sugar)",
     btnSetRem: "🔔 Send Reminder",
-
     faqTag: "FREQUENTLY ASKED QUESTIONS • FAQ",
     faqTitle: "Common Customer Questions",
     q1: "1. Do we get a 15% discount on all medicines?",
@@ -400,6 +393,7 @@ const translations = {
 
 let currentLang = localStorage.getItem("mlm_lang") || "hi";
 let isAdminUnlocked = sessionStorage.getItem(SESSION_ADMIN_KEY) === "true";
+let adminPasswordSession = sessionStorage.getItem(SESSION_PASS_KEY) || "";
 
 let currentBillSummary = {
   billNo: "MLM-001",
@@ -412,6 +406,150 @@ let currentBillSummary = {
   totalDiscount: 0,
   netTotal: 0
 };
+
+function callSheetApiJsonp(payload) {
+  return new Promise((resolve, reject) => {
+    const cbName = "mlm_jsonp_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+    const scriptEl = document.createElement("script");
+    let finished = false;
+
+    const cleanup = () => {
+      if (scriptEl && scriptEl.parentNode) {
+        scriptEl.parentNode.removeChild(scriptEl);
+      }
+      try {
+        delete window[cbName];
+      } catch (e) {
+        window[cbName] = undefined;
+      }
+    };
+
+    const timer = setTimeout(() => {
+      if (!finished) {
+        finished = true;
+        cleanup();
+        reject(new Error("JSONP_TIMEOUT"));
+      }
+    }, 12000);
+
+    window[cbName] = function (data) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      cleanup();
+      resolve(data);
+    };
+
+    const url = new URL(APPS_SCRIPT_URL);
+    url.searchParams.set("callback", cbName);
+    Object.keys(payload || {}).forEach((k) => {
+      const val = payload[k];
+      if (val !== undefined && val !== null) {
+        url.searchParams.set(k, typeof val === "object" ? JSON.stringify(val) : String(val));
+      }
+    });
+
+    scriptEl.src = url.toString();
+    scriptEl.onerror = function () {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      cleanup();
+      reject(new Error("JSONP_LOAD_ERROR"));
+    };
+
+    document.body.appendChild(scriptEl);
+  });
+}
+
+async function callSheetApi(payload) {
+  if (window.location.protocol === "file:") {
+    return callSheetApiJsonp(payload);
+  }
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      throw new Error("Network response was not ok");
+    }
+    return res.json();
+  } catch (err) {
+    return callSheetApiJsonp(payload);
+  }
+}
+
+function getLocalBills() {
+  try {
+    const raw = localStorage.getItem(STORAGE_BILLS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function setLocalBills(bills) {
+  localStorage.setItem(STORAGE_BILLS_KEY, JSON.stringify((bills || []).slice(0, 30)));
+}
+
+function getLocalReminders() {
+  try {
+    const raw = localStorage.getItem(STORAGE_REMINDERS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function setLocalReminders(reminders) {
+  localStorage.setItem(STORAGE_REMINDERS_KEY, JSON.stringify((reminders || []).slice(0, 50)));
+}
+
+function syncNextBillSeqFromHistory(bills) {
+  let maxNum = parseInt(localStorage.getItem("mlm_bill_seq") || "1", 10);
+  if (isNaN(maxNum) || maxNum < 1) maxNum = 1;
+
+  (bills || []).forEach((b) => {
+    const match = String(b.billNo || "").match(/(\d+)$/);
+    if (match) {
+      const n = parseInt(match[1], 10);
+      if (!isNaN(n) && n >= maxNum) {
+        maxNum = n + 1;
+      }
+    }
+  });
+
+  localStorage.setItem("mlm_bill_seq", String(maxNum));
+}
+
+async function refreshAdminDataFromSheet() {
+  if (!isAdminUnlocked || !adminPasswordSession) return;
+  try {
+    const data = await callSheetApi({
+      action: "login",
+      password: adminPasswordSession
+    });
+    if (data && data.ok) {
+      if (Array.isArray(data.bills)) {
+        setLocalBills(data.bills);
+        syncNextBillSeqFromHistory(data.bills);
+      }
+      if (Array.isArray(data.reminders)) {
+        setLocalReminders(data.reminders);
+      }
+      updateA4Bill();
+      renderSavedBills();
+      renderSavedReminders();
+    }
+  } catch (err) {
+    renderSavedBills();
+    renderSavedReminders();
+  }
+}
 
 function syncAdminView() {
   const adminToggleBtn = document.getElementById("adminToggleBtn");
@@ -467,7 +605,9 @@ function closeAdminModal() {
 
 function lockAdminSession() {
   isAdminUnlocked = false;
+  adminPasswordSession = "";
   sessionStorage.removeItem(SESSION_ADMIN_KEY);
+  sessionStorage.removeItem(SESSION_PASS_KEY);
   syncAdminView();
 }
 
@@ -717,24 +857,13 @@ function resetBillToFresh() {
     container.innerHTML = createBillRowHtml({ disc: 15 });
   }
 
-  incrementBillNumber();
   updateA4Bill();
 }
 
-function getSavedBills() {
-  try {
-    const raw = localStorage.getItem(STORAGE_BILLS_KEY);
-    const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function saveCurrentBillToHistory() {
+async function saveCurrentBillToHistory() {
   if (!isAdminUnlocked) return;
   if (!currentBillSummary.items.length || currentBillSummary.grossTotal <= 0) return;
-  const bills = getSavedBills();
+
   const entry = {
     id: String(Date.now()),
     billNo: currentBillSummary.billNo,
@@ -749,15 +878,29 @@ function saveCurrentBillToHistory() {
     savedAt: getIndianDateTime()
   };
 
-  const filtered = bills.filter((b) => b.billNo !== entry.billNo);
-  filtered.unshift(entry);
-  localStorage.setItem(STORAGE_BILLS_KEY, JSON.stringify(filtered.slice(0, 15)));
+  const localBills = getLocalBills().filter((b) => b.billNo !== entry.billNo);
+  localBills.unshift(entry);
+  setLocalBills(localBills);
   renderSavedBills();
+
+  if (adminPasswordSession) {
+    try {
+      const resp = await callSheetApi({
+        action: "saveBill",
+        password: adminPasswordSession,
+        bill: entry
+      });
+      if (resp && resp.ok && Array.isArray(resp.bills)) {
+        setLocalBills(resp.bills);
+        renderSavedBills();
+      }
+    } catch (e) {}
+  }
 }
 
 function loadSavedBill(id) {
   if (!isAdminUnlocked) return;
-  const bills = getSavedBills();
+  const bills = getLocalBills();
   const found = bills.find((b) => b.id === id);
   if (!found) return;
 
@@ -778,20 +921,34 @@ function loadSavedBill(id) {
   updateA4Bill();
 }
 
-function deleteSavedBill(id) {
+async function deleteSavedBill(id) {
   if (!isAdminUnlocked) return;
-  const bills = getSavedBills().filter((b) => b.id !== id);
-  localStorage.setItem(STORAGE_BILLS_KEY, JSON.stringify(bills));
+  const bills = getLocalBills().filter((b) => b.id !== id);
+  setLocalBills(bills);
   renderSavedBills();
+
+  if (adminPasswordSession) {
+    try {
+      const resp = await callSheetApi({
+        action: "deleteBill",
+        password: adminPasswordSession,
+        id: id
+      });
+      if (resp && resp.ok && Array.isArray(resp.bills)) {
+        setLocalBills(resp.bills);
+        renderSavedBills();
+      }
+    } catch (e) {}
+  }
 }
 
 function renderSavedBills() {
   const listEl = document.getElementById("savedBillsList");
   if (!listEl || !isAdminUnlocked) return;
 
-  const bills = getSavedBills();
+  const bills = getLocalBills();
   if (!bills.length) {
-    listEl.innerHTML = `<small style="color: var(--muted);">${currentLang === "hi" ? "अभी कोई सेव बिल नहीं है। प्रिंट या WhatsApp बिल भेजने पर यहाँ सेव होगा।" : "No saved bills yet. Bills appear here after printing or sharing."}</small>`;
+    listEl.innerHTML = `<small style="color: var(--muted);">${currentLang === "hi" ? "अभी कोई सेव बिल नहीं है। प्रिंट या WhatsApp बिल भेजने पर Google Sheet में सेव होगा।" : "No saved bills yet. Bills appear here after printing or sharing."}</small>`;
     return;
   }
 
@@ -843,16 +1000,6 @@ function buildBillWhatsAppText() {
     `⚠️ _Please check Expiry Date & Seal before accepting medicines. Estimate slip only (not a GST/Tax Invoice)._`;
 }
 
-function getSavedReminders() {
-  try {
-    const raw = localStorage.getItem(STORAGE_REMINDERS_KEY);
-    const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr : [];
-  } catch (e) {
-    return [];
-  }
-}
-
 function formatAlertBeforeLabel(daysBefore) {
   const d = Number(daysBefore) || 0;
   if (currentLang === "hi") {
@@ -878,44 +1025,82 @@ function getEffectiveAlertDay(dayNum, alertBefore) {
   return target >= 1 ? target : Math.max(1, 30 + target);
 }
 
-function saveReminderItem(item) {
-  const list = getSavedReminders();
+async function saveReminderItem(item) {
+  const list = getLocalReminders();
   list.unshift(item);
-  localStorage.setItem(STORAGE_REMINDERS_KEY, JSON.stringify(list.slice(0, 30)));
+  setLocalReminders(list);
   if (isAdminUnlocked) renderSavedReminders();
+
+  if (adminPasswordSession) {
+    try {
+      const resp = await callSheetApi({
+        action: "saveReminder",
+        password: adminPasswordSession,
+        reminder: item
+      });
+      if (resp && resp.ok && Array.isArray(resp.reminders)) {
+        setLocalReminders(resp.reminders);
+        if (isAdminUnlocked) renderSavedReminders();
+      }
+    } catch (e) {}
+  }
 }
 
-function updateReminderStatus(id, nextStatus) {
+async function updateReminderStatus(id, nextStatus) {
   if (!isAdminUnlocked) return;
-  const list = getSavedReminders().map((r) => {
-    if (r.id === id) {
-      return { ...r, status: nextStatus };
-    }
-    return r;
-  });
-  localStorage.setItem(STORAGE_REMINDERS_KEY, JSON.stringify(list));
+  const list = getLocalReminders().map((r) => (r.id === id ? { ...r, status: nextStatus } : r));
+  setLocalReminders(list);
   renderSavedReminders();
+
+  if (adminPasswordSession) {
+    try {
+      const resp = await callSheetApi({
+        action: "updateReminderStatus",
+        password: adminPasswordSession,
+        id: id,
+        status: nextStatus
+      });
+      if (resp && resp.ok && Array.isArray(resp.reminders)) {
+        setLocalReminders(resp.reminders);
+        renderSavedReminders();
+      }
+    } catch (e) {}
+  }
 }
 
 function cycleReminderStatus(id) {
   if (!isAdminUnlocked) return;
-  const item = getSavedReminders().find((r) => r.id === id);
+  const item = getLocalReminders().find((r) => r.id === id);
   if (!item) return;
   const current = item.status || "pending";
   const next = current === "pending" ? "sent" : current === "sent" ? "refilled" : "pending";
   updateReminderStatus(id, next);
 }
 
-function deleteReminderItem(id) {
+async function deleteReminderItem(id) {
   if (!isAdminUnlocked) return;
-  const list = getSavedReminders().filter((r) => r.id !== id);
-  localStorage.setItem(STORAGE_REMINDERS_KEY, JSON.stringify(list));
+  const list = getLocalReminders().filter((r) => r.id !== id);
+  setLocalReminders(list);
   renderSavedReminders();
+
+  if (adminPasswordSession) {
+    try {
+      const resp = await callSheetApi({
+        action: "deleteReminder",
+        password: adminPasswordSession,
+        id: id
+      });
+      if (resp && resp.ok && Array.isArray(resp.reminders)) {
+        setLocalReminders(resp.reminders);
+        renderSavedReminders();
+      }
+    } catch (e) {}
+  }
 }
 
 function sendReminderOnWhatsApp(id) {
   if (!isAdminUnlocked) return;
-  const item = getSavedReminders().find((r) => r.id === id);
+  const item = getLocalReminders().find((r) => r.id === id);
   if (!item) return;
 
   const cleanPhone = String(item.phone || "").replace(/\D/g, "");
@@ -967,7 +1152,7 @@ function renderSavedReminders() {
   const listEl = document.getElementById("savedRemindersList");
   if (!listEl || !isAdminUnlocked) return;
 
-  const list = getSavedReminders();
+  const list = getLocalReminders();
   if (!list.length) {
     listEl.innerHTML = `<small style="color: rgba(255,255,255,0.85);">${currentLang === "hi" ? "अभी कोई सेव रिमाइंडर नहीं है।" : "No saved reminders yet."}</small>`;
     return;
@@ -1117,6 +1302,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   applyLanguage(currentLang);
 
+  if (isAdminUnlocked && adminPasswordSession) {
+    refreshAdminDataFromSheet();
+  }
+
   setInterval(function () {
     updateStoreStatus();
     if (isAdminUnlocked) {
@@ -1159,18 +1348,50 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (adminPinForm) {
-    adminPinForm.addEventListener("submit", function (e) {
+    adminPinForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       const entered = (adminPinInput ? adminPinInput.value : "").trim();
-      if (entered === ADMIN_PIN) {
-        isAdminUnlocked = true;
-        sessionStorage.setItem(SESSION_ADMIN_KEY, "true");
-        closeAdminModal();
-        syncAdminView();
-      } else if (adminPinError) {
-        adminPinError.textContent = currentLang === "hi"
-          ? "गलत Admin PIN! कृपया सही PIN दर्ज करें।"
-          : "Invalid Admin PIN. Please try again.";
+      if (!entered) return;
+
+      const submitBtn = adminPinForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      if (adminPinError) adminPinError.textContent = "";
+
+      try {
+        const resp = await callSheetApi({
+          action: "login",
+          password: entered
+        });
+
+        if (resp && resp.ok) {
+          isAdminUnlocked = true;
+          adminPasswordSession = entered;
+          sessionStorage.setItem(SESSION_ADMIN_KEY, "true");
+          sessionStorage.setItem(SESSION_PASS_KEY, entered);
+
+          if (Array.isArray(resp.bills)) {
+            setLocalBills(resp.bills);
+            syncNextBillSeqFromHistory(resp.bills);
+          }
+          if (Array.isArray(resp.reminders)) {
+            setLocalReminders(resp.reminders);
+          }
+
+          closeAdminModal();
+          syncAdminView();
+        } else if (adminPinError) {
+          adminPinError.textContent = currentLang === "hi"
+            ? "गलत Admin Password! कृपया सही Password दर्ज करें।"
+            : "Invalid Admin Password. Please try again.";
+        }
+      } catch (err) {
+        if (adminPinError) {
+          adminPinError.textContent = currentLang === "hi"
+            ? "सर्वर से कनेक्ट नहीं हो सका। कृपया इंटरनेट या Apps Script URL जांचें।"
+            : "Could not connect to server. Please check your connection or Web App URL.";
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
   }
@@ -1254,25 +1475,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const printA4BillBtn = document.getElementById("printA4BillBtn");
   if (printA4BillBtn) {
-    printA4BillBtn.addEventListener("click", function () {
+    printA4BillBtn.addEventListener("click", async function () {
       if (!isAdminUnlocked) return;
       updateA4Bill();
-      saveCurrentBillToHistory();
+      const hasValidBill = currentBillSummary.items.length > 0 && currentBillSummary.grossTotal > 0;
+      await saveCurrentBillToHistory();
       window.print();
-      setTimeout(function () {
-        resetBillToFresh();
-      }, 250);
+      if (hasValidBill) {
+        setTimeout(function () {
+          incrementBillNumber();
+          resetBillToFresh();
+        }, 300);
+      }
     });
   }
 
   const shareBillWaBtn = document.getElementById("shareBillWaBtn");
   if (shareBillWaBtn) {
-    shareBillWaBtn.addEventListener("click", function () {
+    shareBillWaBtn.addEventListener("click", async function () {
       if (!isAdminUnlocked) return;
       updateA4Bill();
-      saveCurrentBillToHistory();
+      const hasValidBill = currentBillSummary.items.length > 0 && currentBillSummary.grossTotal > 0;
       const waText = buildBillWhatsAppText();
+      await saveCurrentBillToHistory();
       window.open(`https://wa.me/${STORE_WHATSAPP}?text=${waText}`, "_blank", "noopener,noreferrer");
+      if (hasValidBill) {
+        incrementBillNumber();
+        resetBillToFresh();
+      }
     });
   }
 
@@ -1286,10 +1516,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const clearAllSavedBillsBtn = document.getElementById("clearAllSavedBillsBtn");
   if (clearAllSavedBillsBtn) {
-    clearAllSavedBillsBtn.addEventListener("click", function () {
+    clearAllSavedBillsBtn.addEventListener("click", async function () {
       if (!isAdminUnlocked) return;
-      localStorage.removeItem(STORAGE_BILLS_KEY);
+      setLocalBills([]);
       renderSavedBills();
+      if (adminPasswordSession) {
+        try {
+          await callSheetApi({ action: "clearBills", password: adminPasswordSession });
+        } catch (e) {}
+      }
     });
   }
 
@@ -1408,7 +1643,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const reminderForm = document.getElementById("reminderForm");
   const remFormStatus = document.getElementById("remFormStatus");
   if (reminderForm) {
-    reminderForm.addEventListener("submit", function (e) {
+    reminderForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       const name = document.getElementById("remName").value.trim();
       const bookedBy = (document.getElementById("remBookedBy")?.value || "").trim();
@@ -1447,7 +1682,7 @@ document.addEventListener("DOMContentLoaded", function () {
         note,
         status: "pending"
       };
-      saveReminderItem(newItem);
+      await saveReminderItem(newItem);
 
       const alertText = formatAlertBeforeLabel(newItem.alertBefore);
       if (remFormStatus) {
@@ -1485,10 +1720,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const clearAllRemindersBtn = document.getElementById("clearAllRemindersBtn");
   if (clearAllRemindersBtn) {
-    clearAllRemindersBtn.addEventListener("click", function () {
+    clearAllRemindersBtn.addEventListener("click", async function () {
       if (!isAdminUnlocked) return;
-      localStorage.removeItem(STORAGE_REMINDERS_KEY);
+      setLocalReminders([]);
       renderSavedReminders();
+      if (adminPasswordSession) {
+        try {
+          await callSheetApi({ action: "clearReminders", password: adminPasswordSession });
+        } catch (e) {}
+      }
     });
   }
 
