@@ -81,7 +81,7 @@ const translations = {
 
     calcTag: "ADMIN COUNTER TOOL • SMART BILL & SAVINGS",
     calcTitle: "15% बचत और A4 एस्टीमेट बिल (केवल Admin के लिए)",
-    calcDesc: "ग्राहक का नाम, दवाईयों का MRP और छूट (%) डालें — बिल अपने आप बनेगा, A4 प्रिंट या WhatsApp शेयर करें।",
+    calcDesc: "ग्राहक का नाम, भुगतान माध्यम (Cash/UPI), दवाईयों का MRP और छूट (%) डालें — बिल अपने आप बनेगा, A4 प्रिंट या WhatsApp शेयर करें।",
     billInputHeading: "🧾 बिल विवरण भरें",
     lblCourseDays: "कोर्स दिन:",
     lblBillName: "ग्राहक का पूरा नाम *",
@@ -89,6 +89,7 @@ const translations = {
     lblBillPhone: "मोबाइल नंबर",
     lblBillAddr: "गांव / पता",
     phBillAddr: "जैसे: चतरो, देवरी रोड",
+    lblPayMode: "भुगतान माध्यम (Payment Mode)",
     lblItemsList: "दवाई / प्रोडक्ट, मात्रा, MRP (₹) व छूट (%)",
     btnAddItem: "+ आइटम जोड़ें",
     colItem: "आइटम नाम",
@@ -104,9 +105,10 @@ const translations = {
     btnClearHistory: "हिस्ट्री साफ करें",
     a4Tagline: "आपकी सेहत हमारी प्राथमिकता • Your Health Our Priority",
     a4PropShort: "संचालक:",
-    a4DocTitle: "दवाई एस्टीमेट / पूछताछ पर्ची",
+    a4DocTitle: "दवाई एस्टीमेट पर्ची (ESTIMATE SLIP — NOT A TAX INVOICE)",
     a4CustLabel: "ग्राहक का नाम:",
     a4PhoneLabel: "मोबाइल:",
+    a4PayModeLabel: "Payment Mode:",
     a4DateLabel: "दिनांक व समय (IST):",
     a4AddrLabel: "पता:",
     thSn: "#",
@@ -116,9 +118,11 @@ const translations = {
     thDisc: "छूट",
     thAmt: "राशि (₹)",
     calcMrpTotalLabel: "कुल MRP राशि (Total MRP):",
-    calcSavedLabel: "आपकी सीधी बचत (Total Discount):",
+    calcSavedLabel: "आपकी सीधी बचत (Discount):",
     calcFinalLabel: "अनुमानित देय राशि (Net Payable):",
-    a4Note: "<strong>नोट:</strong> यह एक ऑनलाइन एस्टीमेट / पूछताछ पर्ची है (GST/Tax Invoice नहीं)। अंतिम बिलिंग दुकान पर उपलब्ध स्टॉक और वैध डॉक्टर के पर्चे (Prescription) के अनुसार होगी।",
+    a4SafetyTitle: "⚠️ महत्वपूर्ण जांच निर्देश (Customer Checklist):",
+    a4SafetyNote: "दवाई लेते समय <strong>Expiry Date, Batch No. और पैकिंग की Seal</strong> ज़रूर जांच लें। डॉक्टर के पर्चे (Prescription) वाली दवाईयां केवल वैध पर्चे पर ही दी जाती हैं।",
+    a4Note: "<strong>नोट:</strong> यह एक ऑनलाइन / काउंटर एस्टीमेट पर्ची है (GST/Tax Invoice नहीं)। अंतिम बिलिंग दुकान पर उपलब्ध स्टॉक और वैध डॉक्टर के पर्चे के अनुसार होगी।",
     a4BottomGreeting: "धन्यवाद • स्वस्थ परिवार, खुशहाल जीवन",
 
     orderTag: "आसान डिजिटल सुविधा • QUICK ORDER",
@@ -146,16 +150,22 @@ const translations = {
     photoAttachTip: "WhatsApp खुलने के बाद इस फोटो को चैट में अटैच करके भेजें।",
     btnRemovePhoto: "हटाएं",
     btnSendWa: "📲 WhatsApp पर रिक्वेस्ट भेजें",
+
     remBadge: "⏰ नियमित मरीजों के लिए मुफ्त सुविधा",
     remTitle: "मंथली दवाई रिमाइंडर सेवा",
-    remDesc: 'यदि घर में किसी को हर महीने <strong>BP, शुगर (Diabetes), थायराइड या हार्ट</strong> की दवाई लगती है, तो तारीख दर्ज करें। हम WhatsApp पर रिमाइंडर भेजेंगे और काउंटर रिकॉर्ड Admin पैनल में सुरक्षित रहेगा।',
+    remDesc: 'यदि घर में किसी को हर महीने <strong>BP, शुगर (Diabetes), थायराइड या हार्ट</strong> की दवाई लगती है, तो तारीख और अलर्ट समय दर्ज करें। हम WhatsApp के जरिए रिमाइंडर भेजने में मदद करेंगे और काउंटर रिकॉर्ड Admin पैनल में सुरक्षित रहेगा।',
     savedRemTitle: "📌 सेव किए गए मंथली रिमाइंडर (Admin)",
     btnClearRem: "सभी हटाएं",
-    phRemName: "मरीज / ग्राहक का नाम *",
+    phRemName: "मरीज का पूरा नाम (जैसे: Savita Devi) *",
+    phRemBookedBy: "परिवार के सदस्य का नाम / संबंध (Optional, जैसे: Deepak — बेटा)",
     phRemPhone: "मोबाइल नंबर (10 अंक) *",
-    phRemDay: "हर महीने की तारीख (1 से 31, जैसे: 5) *",
-    phRemNote: "दवाई का प्रकार (जैसे: BP / Sugar)",
+    phRemDay: "माह की तारीख (1-31, जैसे: 15) *",
+    optAlert2: "2 दिन पहले अलर्ट",
+    optAlert1: "1 दिन पहले अलर्ट",
+    optAlert0: "उसी तारीख को अलर्ट",
+    phRemNote: "दवाई / खुराक विवरण (जैसे: Telma 40 + Thyronorm 50, BP / Sugar)",
     btnSetRem: "🔔 रिमाइंडर भेजें",
+
     faqTag: "सवाल-जवाब • FAQ",
     faqTitle: "अक्सर पूछे जाने वाले सवाल",
     q1: "1. क्या सभी दवाईयों पर 15% की छूट मिलती है?",
@@ -266,7 +276,7 @@ const translations = {
 
     calcTag: "ADMIN COUNTER TOOL • SMART BILL & SAVINGS",
     calcTitle: "15% Savings & A4 Estimate Bill (Admin Only)",
-    calcDesc: "Enter customer details, medicine MRP, and discount (%) — bill updates live for A4 print or WhatsApp share.",
+    calcDesc: "Enter customer details, payment mode (Cash/UPI), medicine MRP, and discount (%) — bill updates live for A4 print or WhatsApp share.",
     billInputHeading: "🧾 Enter Bill Details",
     lblCourseDays: "Course Days:",
     lblBillName: "Customer Full Name *",
@@ -274,6 +284,7 @@ const translations = {
     lblBillPhone: "Mobile Number",
     lblBillAddr: "Village / Address",
     phBillAddr: "e.g., Chatro, Deori Road",
+    lblPayMode: "Payment Mode",
     lblItemsList: "Medicine / Product, Qty, MRP (₹) & Discount (%)",
     btnAddItem: "+ Add Item",
     colItem: "Item Name",
@@ -289,9 +300,10 @@ const translations = {
     btnClearHistory: "Clear History",
     a4Tagline: "Your Health Our Priority • आपकी सेहत हमारी प्राथमिकता",
     a4PropShort: "Proprietor:",
-    a4DocTitle: "MEDICINE ESTIMATE / ENQUIRY SLIP",
+    a4DocTitle: "MEDICINE ESTIMATE SLIP (NOT A GST / TAX INVOICE)",
     a4CustLabel: "Customer Name:",
     a4PhoneLabel: "Mobile:",
+    a4PayModeLabel: "Payment Mode:",
     a4DateLabel: "Date & Time (IST):",
     a4AddrLabel: "Address:",
     thSn: "#",
@@ -301,9 +313,11 @@ const translations = {
     thDisc: "Discount",
     thAmt: "Amount (₹)",
     calcMrpTotalLabel: "Total MRP Amount:",
-    calcSavedLabel: "Your Direct Savings (Total Discount):",
+    calcSavedLabel: "Your Direct Savings (Discount):",
     calcFinalLabel: "Estimated Net Payable:",
-    a4Note: "<strong>Note:</strong> This is an online estimate / enquiry slip (not a GST/Tax Invoice). Final billing depends on counter stock and a valid doctor's prescription.",
+    a4SafetyTitle: "⚠️ Customer Medicine Verification Checklist:",
+    a4SafetyNote: "Please verify <strong>Expiry Date, Batch No., and intact Packaging Seal</strong> before accepting medicines. Prescription-only medicines are dispensed strictly against a valid doctor's prescription.",
+    a4Note: "<strong>Note:</strong> This is an online / counter estimate slip (not a GST/Tax Invoice). Final billing is subject to counter stock availability and a valid prescription.",
     a4BottomGreeting: "Thank You • Healthy Family, Happy Life",
 
     orderTag: "EASY DIGITAL SERVICE • QUICK ORDER",
@@ -331,16 +345,22 @@ const translations = {
     photoAttachTip: "Attach this selected image inside the opened WhatsApp chat before sending.",
     btnRemovePhoto: "Remove",
     btnSendWa: "📲 Send Request on WhatsApp",
+
     remBadge: "⏰ Free Service for Regular Patients",
     remTitle: "Monthly Medicine Reminder Service",
-    remDesc: 'If someone in your family takes monthly medicines for <strong>BP, Diabetes, Thyroid, or Heart</strong>, submit your refill day via WhatsApp; saved records stay in Admin.',
+    remDesc: 'If someone in your family takes monthly medicines for <strong>BP, Diabetes, Thyroid, or Heart</strong>, submit your refill day and alert timing via WhatsApp; saved records stay in Admin.',
     savedRemTitle: "📌 Saved Monthly Reminders (Admin)",
     btnClearRem: "Clear All",
-    phRemName: "Patient / Customer Name *",
+    phRemName: "Patient Full Name (e.g., Savita Devi) *",
+    phRemBookedBy: "Family Member / Relation (Optional, e.g., Deepak — Son)",
     phRemPhone: "Mobile Number (10 digits) *",
-    phRemDay: "Monthly refill day (1 to 31, e.g., 5) *",
-    phRemNote: "Medicine type (e.g., BP / Sugar)",
+    phRemDay: "Refill Day (1-31, e.g., 15) *",
+    optAlert2: "Alert 2 Days Before",
+    optAlert1: "Alert 1 Day Before",
+    optAlert0: "Alert On Refill Day",
+    phRemNote: "Medicine / Dosage Note (e.g., Telma 40 + Thyronorm 50, BP / Sugar)",
     btnSetRem: "🔔 Send Reminder",
+
     faqTag: "FREQUENTLY ASKED QUESTIONS • FAQ",
     faqTitle: "Common Customer Questions",
     q1: "1. Do we get a 15% discount on all medicines?",
@@ -386,6 +406,7 @@ let currentBillSummary = {
   custName: "",
   custPhone: "",
   custAddr: "",
+  payMode: "Cash",
   items: [],
   grossTotal: 0,
   totalDiscount: 0,
@@ -520,6 +541,12 @@ function validatePhoneInput(inputEl, hintEl) {
   return true;
 }
 
+function formatPayModeLabel(mode) {
+  if (mode === "UPI") return "UPI / Online";
+  if (mode === "Pending") return currentLang === "hi" ? "Counter Payment (बाकी)" : "Pay at Counter";
+  return currentLang === "hi" ? "Cash (नकद)" : "Cash";
+}
+
 function createBillRowHtml(item = {}) {
   const dict = translations[currentLang];
   const nameVal = escapeHtml(item.name || "");
@@ -555,10 +582,12 @@ function updateA4Bill() {
   const nameInput = document.getElementById("billCustName");
   const phoneInput = document.getElementById("billCustPhone");
   const addrInput = document.getElementById("billCustAddr");
+  const payModeSelect = document.getElementById("billPayMode");
 
   const outName = document.getElementById("outCustName");
   const outPhone = document.getElementById("outCustPhone");
   const outAddr = document.getElementById("outCustAddr");
+  const outPayMode = document.getElementById("outPayMode");
   const outDate = document.getElementById("outBillDate");
   const billNoDisplay = document.getElementById("billNoDisplay");
   const tbody = document.getElementById("a4TableBody");
@@ -574,10 +603,13 @@ function updateA4Bill() {
     (currentLang === "hi" ? "सामान्य ग्राहक" : "Walk-in Customer");
   const displayPhone = (phoneInput && phoneInput.value.trim()) || "—";
   const displayAddr = (addrInput && addrInput.value.trim()) || "Chatro, Giridih (815314)";
+  const rawPayMode = (payModeSelect && payModeSelect.value) || "Cash";
+  const displayPayMode = formatPayModeLabel(rawPayMode);
 
   if (outName) outName.textContent = displayName;
   if (outPhone) outPhone.textContent = displayPhone;
   if (outAddr) outAddr.textContent = displayAddr;
+  if (outPayMode) outPayMode.textContent = displayPayMode;
   if (outDate) outDate.textContent = getIndianDateTime();
   if (billNoDisplay) billNoDisplay.textContent = `Bill No: ${billNo}`;
 
@@ -658,11 +690,35 @@ function updateA4Bill() {
     custName: displayName,
     custPhone: displayPhone,
     custAddr: displayAddr,
+    payMode: rawPayMode,
+    payModeLabel: displayPayMode,
     items: parsedItems,
     grossTotal,
     totalDiscount,
     netTotal
   };
+}
+
+function resetBillToFresh() {
+  const nameEl = document.getElementById("billCustName");
+  const phoneEl = document.getElementById("billCustPhone");
+  const addrEl = document.getElementById("billCustAddr");
+  const payModeEl = document.getElementById("billPayMode");
+  const phoneHintEl = document.getElementById("billPhoneHint");
+  const container = document.getElementById("billItemsContainer");
+
+  if (nameEl) nameEl.value = "";
+  if (phoneEl) phoneEl.value = "";
+  if (addrEl) addrEl.value = "";
+  if (payModeEl) payModeEl.value = "Cash";
+  if (phoneHintEl) phoneHintEl.textContent = "";
+
+  if (container) {
+    container.innerHTML = createBillRowHtml({ disc: 15 });
+  }
+
+  incrementBillNumber();
+  updateA4Bill();
 }
 
 function getSavedBills() {
@@ -685,6 +741,7 @@ function saveCurrentBillToHistory() {
     custName: currentBillSummary.custName,
     custPhone: currentBillSummary.custPhone,
     custAddr: currentBillSummary.custAddr,
+    payMode: currentBillSummary.payMode || "Cash",
     items: currentBillSummary.items,
     grossTotal: currentBillSummary.grossTotal,
     totalDiscount: currentBillSummary.totalDiscount,
@@ -707,11 +764,13 @@ function loadSavedBill(id) {
   const nameInput = document.getElementById("billCustName");
   const phoneInput = document.getElementById("billCustPhone");
   const addrInput = document.getElementById("billCustAddr");
+  const payModeSelect = document.getElementById("billPayMode");
   const container = document.getElementById("billItemsContainer");
 
   if (nameInput) nameInput.value = found.custName === "सामान्य ग्राहक" || found.custName === "Walk-in Customer" ? "" : found.custName;
   if (phoneInput) phoneInput.value = found.custPhone === "—" ? "" : found.custPhone;
   if (addrInput) addrInput.value = found.custAddr || "";
+  if (payModeSelect) payModeSelect.value = found.payMode || "Cash";
 
   if (container && Array.isArray(found.items) && found.items.length > 0) {
     container.innerHTML = found.items.map((it) => createBillRowHtml(it)).join("");
@@ -739,7 +798,7 @@ function renderSavedBills() {
   listEl.innerHTML = bills.map((b) => `
     <div class="saved-bill-card">
       <div class="saved-bill-meta">
-        <strong>${escapeHtml(b.billNo)} • ${escapeHtml(b.custName)}</strong>
+        <strong>${escapeHtml(b.billNo)} • ${escapeHtml(b.custName)} (${escapeHtml(b.payMode || "Cash")})</strong>
         <small>Net: ₹${b.netTotal} (Saved ₹${b.totalDiscount}) • ${escapeHtml(b.savedAt)}</small>
       </div>
       <div class="saved-card-actions">
@@ -758,28 +817,30 @@ function buildBillWhatsAppText() {
   });
 
   if (currentLang === "hi") {
-    return `*माँ लक्ष्मी मेडिकोज — दवाई एस्टीमेट बिल*%0A` +
+    return `*माँ लक्ष्मी मेडिकोज — दवाई एस्टीमेट पर्ची*%0A` +
       `🧾 *बिल नं:* ${encodeURIComponent(s.billNo)}%0A` +
       `👤 *ग्राहक:* ${encodeURIComponent(s.custName)}%0A` +
       `📞 *मोबाइल:* ${encodeURIComponent(s.custPhone)}%0A` +
-      `📍 *पता:* ${encodeURIComponent(s.custAddr)}%0A%0A` +
+      `📍 *पता:* ${encodeURIComponent(s.custAddr)}%0A` +
+      `💳 *Payment Mode:* ${encodeURIComponent(s.payModeLabel || s.payMode)}%0A%0A` +
       `*आइटम्स:*%0A${encodeURIComponent(lines.join("\n"))}%0A%0A` +
       `💰 *कुल MRP:* ₹${s.grossTotal}%0A` +
       `🎉 *कुल बचत:* ₹${s.totalDiscount}%0A` +
-      `✅ *अनुमानित देय राशि:* *₹${s.netTotal}*%0A` +
-      `_(यह केवल एस्टीमेट पर्ची है; अंतिम बिल स्टॉक व पर्चे के अनुसार होगा।)_`;
+      `✅ *अनुमानित देय राशि:* *₹${s.netTotal}*%0A%0A` +
+      `⚠️ _दवाई लेते समय Expiry Date और Seal ज़रूर जांच लें। यह केवल एस्टीमेट पर्ची है (GST/Tax Invoice नहीं)।_`;
   }
 
-  return `*Maa Laxmi Medicos — Estimate Bill*%0A` +
+  return `*Maa Laxmi Medicos — Medicine Estimate Slip*%0A` +
     `🧾 *Bill No:* ${encodeURIComponent(s.billNo)}%0A` +
     `👤 *Customer:* ${encodeURIComponent(s.custName)}%0A` +
     `📞 *Mobile:* ${encodeURIComponent(s.custPhone)}%0A` +
-    `📍 *Address:* ${encodeURIComponent(s.custAddr)}%0A%0A` +
+    `📍 *Address:* ${encodeURIComponent(s.custAddr)}%0A` +
+    `💳 *Payment Mode:* ${encodeURIComponent(s.payModeLabel || s.payMode)}%0A%0A` +
     `*Items:*%0A${encodeURIComponent(lines.join("\n"))}%0A%0A` +
     `💰 *Total MRP:* ₹${s.grossTotal}%0A` +
     `🎉 *Total Savings:* ₹${s.totalDiscount}%0A` +
-    `✅ *Net Payable:* *₹${s.netTotal}*%0A` +
-    `_(Estimate only; final billing subject to counter stock & prescription.)_`;
+    `✅ *Net Payable:* *₹${s.netTotal}*%0A%0A` +
+    `⚠️ _Please check Expiry Date & Seal before accepting medicines. Estimate slip only (not a GST/Tax Invoice)._`;
 }
 
 function getSavedReminders() {
@@ -792,11 +853,57 @@ function getSavedReminders() {
   }
 }
 
+function formatAlertBeforeLabel(daysBefore) {
+  const d = Number(daysBefore) || 0;
+  if (currentLang === "hi") {
+    if (d === 2) return "2 दिन पहले";
+    if (d === 1) return "1 दिन पहले";
+    return "उसी तारीख को";
+  }
+  if (d === 2) return "2 days before";
+  if (d === 1) return "1 day before";
+  return "On refill day";
+}
+
+function formatReminderStatusLabel(status) {
+  if (status === "sent") return "Sent";
+  if (status === "refilled") return "Refilled";
+  return "Pending";
+}
+
+function getEffectiveAlertDay(dayNum, alertBefore) {
+  const refillDay = Math.min(31, Math.max(1, Number(dayNum) || 1));
+  const offset = Math.max(0, Number(alertBefore) || 0);
+  const target = refillDay - offset;
+  return target >= 1 ? target : Math.max(1, 30 + target);
+}
+
 function saveReminderItem(item) {
   const list = getSavedReminders();
   list.unshift(item);
   localStorage.setItem(STORAGE_REMINDERS_KEY, JSON.stringify(list.slice(0, 30)));
   if (isAdminUnlocked) renderSavedReminders();
+}
+
+function updateReminderStatus(id, nextStatus) {
+  if (!isAdminUnlocked) return;
+  const list = getSavedReminders().map((r) => {
+    if (r.id === id) {
+      return { ...r, status: nextStatus };
+    }
+    return r;
+  });
+  localStorage.setItem(STORAGE_REMINDERS_KEY, JSON.stringify(list));
+  renderSavedReminders();
+}
+
+function cycleReminderStatus(id) {
+  if (!isAdminUnlocked) return;
+  const item = getSavedReminders().find((r) => r.id === id);
+  if (!item) return;
+  const current = item.status || "pending";
+  const next = current === "pending" ? "sent" : current === "sent" ? "refilled" : "pending";
+  updateReminderStatus(id, next);
 }
 
 function deleteReminderItem(id) {
@@ -811,28 +918,49 @@ function sendReminderOnWhatsApp(id) {
   const item = getSavedReminders().find((r) => r.id === id);
   if (!item) return;
 
-  const msg = currentLang === "hi"
-    ? `*नमस्ते माँ लक्ष्मी मेडिकोज (संचालक: बिपिन राय)* 🙏%0A%0A` +
-      `*मंथली दवाई रिमाइंडर:*%0A` +
-      `👤 *मरीज/ग्राहक:* ${encodeURIComponent(item.name)}%0A` +
-      `📞 *मोबाइल:* ${encodeURIComponent(item.phone)}%0A` +
-      `📅 *हर महीने की तारीख:* ${encodeURIComponent(item.day)}%0A` +
-      `💊 *दवाई विवरण:* ${encodeURIComponent(item.note || "नियमित दवाई")}`
-    : `*Hello Maa Laxmi Medicos (Proprietor: Bipin Roy)* 🙏%0A%0A` +
-      `*Monthly Medicine Reminder:*%0A` +
-      `👤 *Patient/Customer:* ${encodeURIComponent(item.name)}%0A` +
-      `📞 *Mobile:* ${encodeURIComponent(item.phone)}%0A` +
-      `📅 *Monthly Refill Day:* ${encodeURIComponent(item.day)}%0A` +
-      `💊 *Medicine Note:* ${encodeURIComponent(item.note || "Regular refill")}`;
+  const cleanPhone = String(item.phone || "").replace(/\D/g, "");
+  if (!isValidIndianMobile(cleanPhone)) {
+    alert(
+      currentLang === "hi"
+        ? "इस मरीज का मान्य 10 अंकों का मोबाइल नंबर उपलब्ध नहीं है।"
+        : "Valid 10-digit patient mobile number not found."
+    );
+    return;
+  }
 
-  window.open(`https://wa.me/${STORE_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
+  updateReminderStatus(id, "sent");
+
+  const patientWaNumber = `91${cleanPhone}`;
+  const greetingName = item.bookedBy
+    ? `${item.bookedBy} (${item.name} के लिए)`
+    : item.name;
+  const greetingNameEn = item.bookedBy
+    ? `${item.bookedBy} (for ${item.name})`
+    : item.name;
+
+  const msg = currentLang === "hi"
+    ? `*नमस्ते ${encodeURIComponent(greetingName)} जी* 🙏%0A%0A` +
+      `*माँ लक्ष्मी मेडिकोज (चतरो, गिरिडीह)* की ओर से आपको याद दिलाया जा रहा है कि आपकी नियमित दवाई की मंथली रिफिल तारीख (*हर माह की ${encodeURIComponent(String(item.day))} तारीख*) करीब है।%0A%0A` +
+      `💊 *दवाई विवरण:* ${encodeURIComponent(item.note || "नियमित दवाई")}%0A` +
+      `🎉 सभी दवाईयों पर *15% तक सीधी छूट* उपलब्ध है।%0A%0A` +
+      `दवाई पहले से तैयार रखने के लिए इसी नंबर पर रिप्लाई करें या कॉल करें: *6205468760*%0A` +
+      `— *बिपिन राय (माँ लक्ष्मी मेडिकोज)*`
+    : `*Hello ${encodeURIComponent(greetingNameEn)}* 🙏%0A%0A` +
+      `This is a friendly monthly refill reminder from *Maa Laxmi Medicos (Chatro, Giridih)*. Your regular medicine refill date (*Day ${encodeURIComponent(String(item.day))} of every month*) is coming up.%0A%0A` +
+      `💊 *Medicine Details:* ${encodeURIComponent(item.note || "Regular medicine")}%0A` +
+      `🎉 Get *up to 15% direct discount* on all medicines.%0A%0A` +
+      `Reply here or call *6205468760* so we can keep your medicines ready.%0A` +
+      `— *Bipin Roy (Maa Laxmi Medicos)*`;
+
+  window.open(`https://wa.me/${patientWaNumber}?text=${msg}`, "_blank", "noopener,noreferrer");
 }
 
-function isDayNearOrToday(dayNum) {
+function isDayNearOrToday(dayNum, alertBefore = 2) {
   const nowIst = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
   const todayDay = nowIst.getDate();
-  const diff = Math.abs(todayDay - Number(dayNum));
-  return diff <= 3 || diff >= 28;
+  const effectiveDay = getEffectiveAlertDay(dayNum, alertBefore);
+  const diff = Math.abs(todayDay - effectiveDay);
+  return diff <= 2 || diff >= 28;
 }
 
 function renderSavedReminders() {
@@ -846,18 +974,31 @@ function renderSavedReminders() {
   }
 
   listEl.innerHTML = list.map((r) => {
-    const dueBadge = isDayNearOrToday(r.day)
-      ? `<span style="color:#b45309;font-weight:800;"> • ${currentLang === "hi" ? "तारीख करीब है" : "Refill soon"}</span>`
+    const statusKey = r.status || "pending";
+    const statusText = formatReminderStatusLabel(statusKey);
+    const alertLabel = formatAlertBeforeLabel(r.alertBefore ?? 2);
+    const dueBadge = statusKey !== "refilled" && isDayNearOrToday(r.day, r.alertBefore ?? 2)
+      ? `<span class="rem-due-tag"> • ${currentLang === "hi" ? "अलर्ट का समय" : "Due"}</span>`
       : "";
+    const bookedByHtml = r.bookedBy
+      ? ` <span class="rem-booked-by">(${escapeHtml(r.bookedBy)})</span>`
+      : "";
+
     return `
-      <div class="reminder-item-card ${isDayNearOrToday(r.day) ? "due-soon" : ""}">
-        <div>
-          <strong>${escapeHtml(r.name)}</strong> (${currentLang === "hi" ? "हर माह" : "Day"} ${escapeHtml(String(r.day))})${dueBadge}<br />
+      <div class="reminder-item-card status-${statusKey} ${statusKey !== "refilled" && isDayNearOrToday(r.day, r.alertBefore ?? 2) ? "due-soon" : ""}">
+        <div class="rem-card-main">
+          <div class="rem-card-top">
+            <strong>${escapeHtml(r.name)}</strong>${bookedByHtml}
+            <button type="button" class="rem-status-badge status-${statusKey}" onclick="cycleReminderStatus('${r.id}')" title="${currentLang === "hi" ? "स्टेटस बदलें" : "Change status"}">${statusText}</button>
+          </div>
+          <div class="rem-card-sub">
+            <span>${currentLang === "hi" ? "तारीख" : "Day"} ${escapeHtml(String(r.day))} • ${escapeHtml(alertLabel)}</span>${dueBadge}
+          </div>
           <small style="color:var(--muted);">${escapeHtml(r.phone)}${r.note ? " • " + escapeHtml(r.note) : ""}</small>
         </div>
         <div class="saved-card-actions">
-          <button type="button" class="mini-action-btn" onclick="sendReminderOnWhatsApp('${r.id}')">📲</button>
-          <button type="button" class="mini-action-btn del" onclick="deleteReminderItem('${r.id}')">✕</button>
+          <button type="button" class="mini-action-btn" onclick="sendReminderOnWhatsApp('${r.id}')" title="WhatsApp Patient">📲</button>
+          <button type="button" class="mini-action-btn del" onclick="deleteReminderItem('${r.id}')" title="Delete">✕</button>
         </div>
       </div>
     `;
@@ -1090,6 +1231,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (el) el.addEventListener("input", updateA4Bill);
   });
 
+  const billPayMode = document.getElementById("billPayMode");
+  if (billPayMode) {
+    billPayMode.addEventListener("change", updateA4Bill);
+  }
+
   const billItemsContainer = document.getElementById("billItemsContainer");
   if (billItemsContainer) {
     billItemsContainer.addEventListener("input", updateA4Bill);
@@ -1114,9 +1260,8 @@ document.addEventListener("DOMContentLoaded", function () {
       saveCurrentBillToHistory();
       window.print();
       setTimeout(function () {
-        incrementBillNumber();
-        updateA4Bill();
-      }, 300);
+        resetBillToFresh();
+      }, 250);
     });
   }
 
@@ -1135,13 +1280,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (clearBillBtn && billItemsContainer) {
     clearBillBtn.addEventListener("click", function () {
       if (!isAdminUnlocked) return;
-      document.getElementById("billCustName").value = "";
-      document.getElementById("billCustPhone").value = "";
-      document.getElementById("billCustAddr").value = "";
-      if (billPhoneHint) billPhoneHint.textContent = "";
-      billItemsContainer.innerHTML = createBillRowHtml({ disc: 15 });
-      incrementBillNumber();
-      updateA4Bill();
+      resetBillToFresh();
     });
   }
 
@@ -1272,8 +1411,10 @@ document.addEventListener("DOMContentLoaded", function () {
     reminderForm.addEventListener("submit", function (e) {
       e.preventDefault();
       const name = document.getElementById("remName").value.trim();
+      const bookedBy = (document.getElementById("remBookedBy")?.value || "").trim();
       const phone = document.getElementById("remPhone").value.trim();
       const dayVal = parseInt(document.getElementById("remDay").value.trim(), 10);
+      const alertBefore = parseInt(document.getElementById("remAlertBefore")?.value || "2", 10);
       const note = document.getElementById("remMedNote").value.trim();
 
       if (!name || isNaN(dayVal) || dayVal < 1 || dayVal > 31) {
@@ -1299,32 +1440,44 @@ document.addEventListener("DOMContentLoaded", function () {
       const newItem = {
         id: String(Date.now()),
         name,
+        bookedBy,
         phone,
         day: dayVal,
-        note
+        alertBefore: isNaN(alertBefore) ? 2 : alertBefore,
+        note,
+        status: "pending"
       };
       saveReminderItem(newItem);
 
+      const alertText = formatAlertBeforeLabel(newItem.alertBefore);
       if (remFormStatus) {
         remFormStatus.className = "inline-feedback success";
         remFormStatus.textContent = currentLang === "hi"
-          ? "रिक्वेस्ट दर्ज हो गई और WhatsApp खुल रहा है।"
-          : "Reminder submitted and opening WhatsApp.";
+          ? `रिमाइंडर (${dayVal} तारीख • ${alertText}) सेव हो गया और WhatsApp खुल रहा है।`
+          : `Reminder (Day ${dayVal} • ${alertText}) saved and opening WhatsApp.`;
       }
+
+      const bookedByLine = bookedBy
+        ? (currentLang === "hi"
+          ? `👨‍👩‍👧 *परिवार / संपर्क:* ${encodeURIComponent(bookedBy)}%0A`
+          : `👨‍👩‍👧 *Family / Contact:* ${encodeURIComponent(bookedBy)}%0A`)
+        : "";
 
       const msg = currentLang === "hi"
         ? `*नमस्ते माँ लक्ष्मी मेडिकोज (संचालक: बिपिन राय)* 🙏%0A%0A` +
           `*मंथली दवाई रिमाइंडर रिक्वेस्ट:*%0A` +
-          `👤 *नाम:* ${encodeURIComponent(name)}%0A` +
+          `👤 *मरीज का नाम:* ${encodeURIComponent(name)}%0A` +
+          bookedByLine +
           `📞 *मोबाइल:* ${encodeURIComponent(phone)}%0A` +
-          `📅 *हर महीने की तारीख:* ${encodeURIComponent(String(dayVal))}%0A` +
-          `💊 *दवाई विवरण:* ${encodeURIComponent(note || "नियमित दवाई")}`
+          `📅 *हर महीने की तारीख:* ${encodeURIComponent(String(dayVal))} (${encodeURIComponent(alertText)})%0A` +
+          `💊 *दवाई / खुराक:* ${encodeURIComponent(note || "नियमित दवाई")}`
         : `*Hello Maa Laxmi Medicos (Proprietor: Bipin Roy)* 🙏%0A%0A` +
           `*Monthly Medicine Reminder Request:*%0A` +
-          `👤 *Name:* ${encodeURIComponent(name)}%0A` +
+          `👤 *Patient Name:* ${encodeURIComponent(name)}%0A` +
+          bookedByLine +
           `📞 *Mobile:* ${encodeURIComponent(phone)}%0A` +
-          `📅 *Monthly Refill Day:* ${encodeURIComponent(String(dayVal))}%0A` +
-          `💊 *Medicine Note:* ${encodeURIComponent(note || "Regular refill")}`;
+          `📅 *Monthly Refill Day:* ${encodeURIComponent(String(dayVal))} (${encodeURIComponent(alertText)})%0A` +
+          `💊 *Medicine / Dosage:* ${encodeURIComponent(note || "Regular refill")}`;
 
       window.open(`https://wa.me/${STORE_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
     });
