@@ -2945,3 +2945,88 @@ footer.site-footer .footer-copy {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   NARROW VIEWPORT & MOBILE DESKTOP-MODE POLISH
+   ========================================================= */
+@media (max-width: 1100px) {
+  .bill-builder-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .a4-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero-grid,
+  .about-grid,
+  .order-grid,
+  .reminder-wrapper,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .a4-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .a4-store-meta {
+    text-align: left;
+  }
+
+  .a4-customer-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .a4-table {
+    table-layout: auto;
+    font-size: 0.76rem;
+  }
+
+  .a4-table th,
+  .a4-table td {
+    padding: 6px 6px;
+    white-space: nowrap;
+  }
+
+  .a4-table th:nth-child(2),
+  .a4-table td:nth-child(2) {
+    white-space: normal;
+  }
+}
+
+@media print {
+  .bill-builder-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .a4-bottom-grid {
+    grid-template-columns: 1.15fr 0.85fr !important;
+    gap: 14px !important;
+  }
+
+  .a4-header {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+  }
+
+  .a4-store-meta {
+    text-align: right !important;
+  }
+
+  .a4-customer-meta-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .a4-table {
+    table-layout: fixed !important;
+  }
+
+  .a4-table th,
+  .a4-table td {
+    white-space: normal !important;
+  }
+}
