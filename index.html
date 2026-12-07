@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maa Laxmi Medicos | माँ लक्ष्मी मेडिकोज - Medical Store in Chatro, Giridih</title>
-<meta name="description" content="Maa Laxmi Medicos (माँ लक्ष्मी मेडिकोज) near Hanuman Mandir, Chatro Deori Road, Giridih, Jharkhand 815314. Genuine medicines, baby care, diabetic care, monthly medicine reminders, WhatsApp prescription orders & up to 15% discount by Bipin Roy." />
-<meta name="keywords" content="Maa Laxmi Medicos, ,Medicos Chatro, ,medical, माँ लक्ष्मी मेडिकोज, Bipin Roy medical store, medical store in Chatro, medical shop Chatro Giridih, Deori Road medical store, Hanuman Mandir Chatro pharmacy, medicine order Chatro, prescription order WhatsApp, diabetic care Chatro, baby care Giridih, 815314 pharmacy, monthly medicine reminder, 15% discount medicine Chatro" />
+  <meta name="description" content="Maa Laxmi Medicos (माँ लक्ष्मी मेडिकोज) near Hanuman Mandir, Chatro Deori Road, Giridih, Jharkhand 815314. Genuine medicines, baby care, diabetic care, monthly medicine reminders, WhatsApp prescription orders & up to 15% discount by Bipin Roy." />
+  <meta name="keywords" content="Maa Laxmi Medicos, Medicos Chatro, medical, माँ लक्ष्मी मेडिकोज, Bipin Roy medical store, medical store in Chatro, medical shop Chatro Giridih, Deori Road medical store, Hanuman Mandir Chatro pharmacy, medicine order Chatro, prescription order WhatsApp, diabetic care Chatro, baby care Giridih, 815314 pharmacy, monthly medicine reminder, 15% discount medicine Chatro" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://subhamkumar-ray.github.io/maalaxmimedicos/" />
 
@@ -94,17 +94,17 @@
   </header>
 
   <!-- Admin Active Bar -->
-<div id="adminActiveBar" class="admin-active-bar" style="display: none;">
-  <div class="container admin-active-inner">
-    <span data-i18n="adminActiveMsg">
-      🔓 Admin Mode Active: A4 Billing, Saved Bills History &amp; Reminders Management unlocked.
-    </span>
-    <div class="admin-bar-actions">
-      <a href="#calculator" class="admin-bar-link" data-i18n="goToBilling">🧾 Open A4 Bill</a>
-      <button type="button" id="lockAdminBtn" class="admin-lock-btn" data-i18n="btnLockAdmin">🔒 Lock</button>
+  <div id="adminActiveBar" class="admin-active-bar" style="display: none;">
+    <div class="container admin-active-inner">
+      <span data-i18n="adminActiveMsg">
+        🔓 Admin Mode Active: A4 Billing, Saved Bills History &amp; Reminders Management unlocked.
+      </span>
+      <div class="admin-bar-actions">
+        <a href="#calculator" class="admin-bar-link" data-i18n="goToBilling">🧾 Open A4 Bill</a>
+        <button type="button" id="lockAdminBtn" class="admin-lock-btn" data-i18n="btnLockAdmin">🔒 Lock</button>
+      </div>
     </div>
   </div>
-</div>
 
   <!-- Premium Hero Section -->
   <section id="home" class="hero">
@@ -436,7 +436,7 @@
           <span class="rem-badge" data-i18n="remBadge">⏰ नियमित मरीजों के लिए मुफ्त सुविधा</span>
           <h2 data-i18n="remTitle">मंथली दवाई रिमाइंडर सेवा</h2>
           <p data-i18n="remDesc">
-            यदि घर में किसी को हर महीने <strong>BP, शुगर (Diabetes), थायराइड या हार्ट</strong> की दवाई लगती है, तो तारीख दर्ज करें। हम WhatsApp पर रिमाइंडर भेजेंगे और काउंटर रिकॉर्ड Admin पैनल में सुरक्षित रहेगा।
+            यदि घर में किसी को हर महीने <strong>BP, शुगर (Diabetes), थायराइड या हार्ट</strong> की दवाई लगती है, तो तारीख और अलर्ट समय दर्ज करें। हम WhatsApp के जरिए रिमाइंडर भेजने में मदद करेंगे और काउंटर रिकॉर्ड Admin पैनल में सुरक्षित रहेगा।
           </p>
 
           <div class="saved-reminders-box" id="adminRemindersPanel" style="display:none;">
@@ -449,10 +449,20 @@
         </div>
 
         <form id="reminderForm" class="reminder-form" novalidate>
-          <input type="text" id="remName" data-i18n-placeholder="phRemName" placeholder="मरीज / ग्राहक का नाम *" required />
+          <input type="text" id="remName" data-i18n-placeholder="phRemName" placeholder="मरीज का पूरा नाम (जैसे: Savita Devi) *" required />
+          <input type="text" id="remBookedBy" data-i18n-placeholder="phRemBookedBy" placeholder="परिवार के सदस्य का नाम / संबंध (Optional, जैसे: Deepak — बेटा)" />
           <input type="tel" id="remPhone" maxlength="10" data-i18n-placeholder="phRemPhone" placeholder="मोबाइल नंबर (10 अंक) *" required />
-          <input type="number" id="remDay" min="1" max="31" data-i18n-placeholder="phRemDay" placeholder="हर महीने की तारीख (1 से 31, जैसे: 5) *" required />
-          <input type="text" id="remMedNote" data-i18n-placeholder="phRemNote" placeholder="दवाई का प्रकार (जैसे: BP / Sugar)" />
+
+          <div class="rem-form-row">
+            <input type="number" id="remDay" min="1" max="31" data-i18n-placeholder="phRemDay" placeholder="माह की तारीख (1-31, जैसे: 15) *" required />
+            <select id="remAlertBefore" class="rem-select-input" aria-label="Reminder timing">
+              <option value="2" data-i18n="optAlert2">2 दिन पहले अलर्ट</option>
+              <option value="1" data-i18n="optAlert1">1 दिन पहले अलर्ट</option>
+              <option value="0" data-i18n="optAlert0">उसी तारीख को अलर्ट</option>
+            </select>
+          </div>
+
+          <input type="text" id="remMedNote" data-i18n-placeholder="phRemNote" placeholder="दवाई / खुराक विवरण (जैसे: Telma 40 + Thyronorm 50, BP / Sugar)" />
           <p id="remFormStatus" class="inline-feedback" role="status" aria-live="polite"></p>
           <button type="submit" class="btn btn-dark btn-full" data-i18n="btnSetRem">🔔 रिमाइंडर भेजें</button>
         </form>
@@ -466,7 +476,7 @@
       <div class="section-header">
         <span class="section-tag" data-i18n="calcTag">ADMIN COUNTER TOOL • SMART BILL & SAVINGS</span>
         <h2 data-i18n="calcTitle">15% बचत और A4 एस्टीमेट बिल (केवल Admin के लिए)</h2>
-        <p data-i18n="calcDesc">ग्राहक का नाम, दवाईयों का MRP और छूट (%) डालें — बिल अपने आप बनेगा, A4 प्रिंट या WhatsApp शेयर करें।</p>
+        <p data-i18n="calcDesc">ग्राहक का नाम, भुगतान माध्यम (Cash/UPI), दवाईयों का MRP और छूट (%) डालें — बिल अपने आप बनेगा, A4 प्रिंट या WhatsApp शेयर करें।</p>
       </div>
 
       <div class="bill-builder-grid">
@@ -493,9 +503,19 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="billCustAddr" data-i18n="lblBillAddr">गांव / पता</label>
-            <input type="text" id="billCustAddr" data-i18n-placeholder="phBillAddr" placeholder="जैसे: चतरो, देवरी रोड" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="billCustAddr" data-i18n="lblBillAddr">गांव / पता</label>
+              <input type="text" id="billCustAddr" data-i18n-placeholder="phBillAddr" placeholder="जैसे: चतरो, देवरी रोड" />
+            </div>
+            <div class="form-group">
+              <label for="billPayMode" data-i18n="lblPayMode">भुगतान माध्यम (Payment Mode)</label>
+              <select id="billPayMode" class="bill-select-input">
+                <option value="Cash">💵 Cash (नकद)</option>
+                <option value="UPI">📱 UPI / Online</option>
+                <option value="Pending">⏳ Counter Payment (बाकी)</option>
+              </select>
+            </div>
           </div>
 
           <div class="items-header-row">
@@ -555,35 +575,37 @@
               </div>
               <div class="a4-store-meta">
                 <p><strong data-i18n="a4PropShort">संचालक:</strong> बिपिन राय (Bipin Roy)</p>
-                <p>📍 Chatro, Deori Road, Giridih - 815314</p>
-                <p>📞 6205468760</p>
+                <p>📍 Near Hanuman Mandir, Chatro Deori Road, Giridih - 815314</p>
+                <p>📞 +91 6205468760</p>
               </div>
             </div>
 
             <div class="a4-doc-banner">
-              <span data-i18n="a4DocTitle">दवाई एस्टीमेट / पूछताछ पर्ची</span>
+              <span data-i18n="a4DocTitle">दवाई एस्टीमेट पर्ची (ESTIMATE SLIP — NOT A TAX INVOICE)</span>
               <span id="billNoDisplay">Bill No: MLM-001</span>
             </div>
 
-            <div class="a4-customer-bar">
-              <div class="a4-name-mobile-row">
-                <div>
-                  <strong data-i18n="a4CustLabel">Customer Name:</strong>
-                  <span id="outCustName">Walk-in Customer</span>
-                </div>
-                <div>
-                  <strong data-i18n="a4PhoneLabel">Mobile:</strong>
-                  <span id="outCustPhone">—</span>
-                </div>
+            <div class="a4-customer-meta-grid">
+              <div class="a4-meta-cell">
+                <strong data-i18n="a4CustLabel">ग्राहक का नाम:</strong>
+                <span id="outCustName">Walk-in Customer</span>
               </div>
-              <div class="a4-date-row">
-                <strong data-i18n="a4DateLabel">Date & Time (IST):</strong>
+              <div class="a4-meta-cell">
+                <strong data-i18n="a4PhoneLabel">मोबाइल:</strong>
+                <span id="outCustPhone">—</span>
+              </div>
+              <div class="a4-meta-cell">
+                <strong data-i18n="a4AddrLabel">पता:</strong>
+                <span id="outCustAddr">Chatro, Giridih (815314)</span>
+              </div>
+              <div class="a4-meta-cell">
+                <strong data-i18n="a4PayModeLabel">Payment Mode:</strong>
+                <span id="outPayMode" class="a4-pay-badge">Cash</span>
+              </div>
+              <div class="a4-meta-cell a4-meta-full">
+                <strong data-i18n="a4DateLabel">दिनांक व समय (IST):</strong>
                 <span id="outBillDate"></span>
               </div>
-            </div>
-            <div class="a4-addr-line">
-              <strong data-i18n="a4AddrLabel">Address:</strong>
-              <span id="outCustAddr">Chatro, Giridih (815314)</span>
             </div>
 
             <table class="a4-table">
@@ -609,28 +631,37 @@
               </tbody>
             </table>
 
-            <div class="a4-summary-box">
-              <div class="a4-sum-row">
-                <span data-i18n="calcMrpTotalLabel">कुल MRP राशि (Total MRP):</span>
-                <strong id="outTotalMrp">₹ 0</strong>
+            <div class="a4-bottom-grid">
+              <div class="a4-safety-box">
+                <p class="a4-safety-title" data-i18n="a4SafetyTitle">⚠️ महत्वपूर्ण जांच निर्देश (Customer Checklist):</p>
+                <p data-i18n="a4SafetyNote">
+                  दवाई लेते समय <strong>Expiry Date, Batch No. और पैकिंग की Seal</strong> ज़रूर जांच लें। डॉक्टर के पर्चे (Prescription) वाली दवाईयां केवल वैध पर्चे पर ही दी जाती हैं।
+                </p>
               </div>
-              <div class="a4-sum-row a4-save-row">
-                <span data-i18n="calcSavedLabel">आपकी सीधी बचत (Total Discount):</span>
-                <strong id="savedAmount">₹ 0</strong>
-              </div>
-              <div class="a4-sum-row a4-net-row">
-                <span data-i18n="calcFinalLabel">अनुमानित देय राशि (Net Payable):</span>
-                <strong id="finalAmount">₹ 0</strong>
+
+              <div class="a4-summary-box">
+                <div class="a4-sum-row">
+                  <span data-i18n="calcMrpTotalLabel">कुल MRP राशि (Total MRP):</span>
+                  <strong id="outTotalMrp">₹ 0</strong>
+                </div>
+                <div class="a4-sum-row a4-save-row">
+                  <span data-i18n="calcSavedLabel">आपकी सीधी बचत (Discount):</span>
+                  <strong id="savedAmount">₹ 0</strong>
+                </div>
+                <div class="a4-sum-row a4-net-row">
+                  <span data-i18n="calcFinalLabel">अनुमानित देय राशि (Net Payable):</span>
+                  <strong id="finalAmount">₹ 0</strong>
+                </div>
               </div>
             </div>
 
             <div class="a4-footer-note">
               <p data-i18n="a4Note">
-                <strong>नोट:</strong> यह एक ऑनलाइन एस्टीमेट / पूछताछ पर्ची है (GST/Tax Invoice नहीं)। अंतिम बिलिंग दुकान पर उपलब्ध स्टॉक और वैध डॉक्टर के पर्चे (Prescription) के अनुसार होगी।
+                <strong>नोट:</strong> यह एक ऑनलाइन / काउंटर एस्टीमेट पर्ची है (GST/Tax Invoice नहीं)। अंतिम बिलिंग दुकान पर उपलब्ध स्टॉक और वैध डॉक्टर के पर्चे के अनुसार होगी।
               </p>
               <div class="a4-sign-row">
                 <span data-i18n="a4BottomGreeting">धन्यवाद • स्वस्थ परिवार, खुशहाल जीवन</span>
-                <strong>Maa Laxmi Medicos</strong>
+                <strong>Authorized Signatory — Maa Laxmi Medicos</strong>
               </div>
             </div>
           </div>
@@ -709,21 +740,14 @@
         <h2 data-i18n="contactHeading">माँ लक्ष्मी मेडिकोज (Maa Laxmi Medicos)</h2>
         <p class="sub" data-i18n="contactSub">किसी भी सहायता या दवाई की जानकारी के लिए सीधे संपर्क करें:</p>
         <div class="contact-owner-card">
-  <img src="images/1.jpeg" alt="Bipin Roy - Maa Laxmi Medicos" class="contact-owner-photo" />
-  <div class="contact-owner-meta">
-    <span class="contact-owner-role">संचालक / Proprietor</span>
-    <strong>बिपिन राय (Bipin Roy)</strong>
-    <small>माँ लक्ष्मी मेडिकोज, चतरो</small>
-  </div>
-</div>
+          <img src="images/1.jpeg" alt="Bipin Roy - Maa Laxmi Medicos" class="contact-owner-photo" />
+          <div class="contact-owner-meta">
+            <span class="contact-owner-role">संचालक / Proprietor</span>
+            <strong>बिपिन राय (Bipin Roy)</strong>
+            <small>माँ लक्ष्मी मेडिकोज, चतरो</small>
+          </div>
+        </div>
         <div class="contact-items">
-         <!-- <div class="c-item">
-            <span class="c-icon">👨‍⚕️</span>
-            <div>
-              <strong data-i18n="ownerLabel">संचालक / प्रोप्राइटर (Proprietor):</strong>
-              <p data-i18n="ownerVal">बिपिन राय (Bipin Roy)</p>
-            </div>
-          </div>-->
           <div class="c-item">
             <span class="c-icon">📍</span>
             <div>
@@ -772,22 +796,22 @@
 
   <!-- Footer -->
   <footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="dev-credit">
-      <div class="dev-profile-box">
-        <img src="images/Profile1.png" alt="Subham Kumar Ray" class="dev-avatar" />
-        <div class="dev-info-text">
-          <span class="dev-label">Designed &amp; Developed by</span>
-          <strong>Subham Kumar Ray</strong>
+    <div class="container footer-inner">
+      <div class="dev-credit">
+        <div class="dev-profile-box">
+          <img src="images/Profile1.png" alt="Subham Kumar Ray" class="dev-avatar" />
+          <div class="dev-info-text">
+            <span class="dev-label">Designed &amp; Developed by</span>
+            <strong>Subham Kumar Ray</strong>
+          </div>
         </div>
       </div>
-    </div>
 
-    <p class="footer-copy">
-      &copy; <span id="year">2026</span> Maa Laxmi Medicos (माँ लक्ष्मी मेडिकोज), Chatro, Giridih - 815314. All rights reserved.
-    </p>
-  </div>
-</footer>
+      <p class="footer-copy">
+        &copy; <span id="year">2026</span> Maa Laxmi Medicos (माँ लक्ष्मी मेडिकोज), Chatro, Giridih - 815314. All rights reserved.
+      </p>
+    </div>
+  </footer>
 
   <!-- Admin PIN Modal -->
   <div class="admin-modal-backdrop" id="adminPinModal" style="display:none;" role="dialog" aria-modal="true">
