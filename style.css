@@ -3030,3 +3030,23 @@ footer.site-footer .footer-copy {
     white-space: normal !important;
   }
 }
+/* =========================================================
+   LARGE SCREEN / SMART BOARD & WIDE DESKTOP POLISH
+   ========================================================= */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1320px;
+  }
+
+  .hero-content h2 {
+    font-size: 2.6rem;
+  }
+
+  .section-header h2,
+  .about-content h2,
+  .order-info h2,
+  .reminder-left h2,
+  .contact-card h2 {
+    font-size: 2.15rem;
+  }
+}
